@@ -1,0 +1,57 @@
+{
+  "source_sha256": "34cdb0987f3b6d371cc30f47e80820768a9aa0c23b30959572577c843e0916e7",
+  "actions": {
+    "action_capture": {
+      "title": "action_capture",
+      "type": "capture",
+      "p0": "atak",
+      "p1": "cont",
+      "range": 1.0,
+      "gk": 0.0,
+      "hard": 1.0
+    },
+    "action_capture_gk": {
+      "title": "action_capture_gk",
+      "type": "capture",
+      "p0": "atak",
+      "p1": "cont",
+      "range": 1.0,
+      "gk": 1.0,
+      "clear_gate": 1.0,
+      "hard": 1.0
+    },
+    "action_hard_tackle": {
+      "title": "action_hard_tackle",
+      "type": "capture",
+      "p0": "atak",
+      "p1": "cont",
+      "range": 1.0,
+      "v0": 20.0,
+      "hard": 1.0
+    }
+  },
+  "roll_up": {
+    "title": "skill_roll_up",
+    "use": 1.0,
+    "type": "capture",
+    "short": "rlu",
+    "range": 1.0,
+    "offset": 1.0
+  },
+  "hard_tackle": {
+    "npc_card_level1": {
+      "bonus": -20.0
+    },
+    "npc_card_level2": {
+      "bonus": -100.0
+    },
+    "npc_low_chance": {
+      "chance": 0.30000001192092896,
+      "bonus": -40.0
+    }
+  },
+  "strong_capture": {
+    "a0": "atak",
+    "v0": 30.0
+  }
+}

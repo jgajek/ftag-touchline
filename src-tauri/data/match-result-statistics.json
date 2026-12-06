@@ -1,0 +1,98 @@
+{
+  "template": {
+    "kind": "table",
+    "value": [
+      [
+        "save",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "capture",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "pass",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "goal",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "best",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "play",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "trauma",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "absent",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "card1",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "card2",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "penalti_save",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "penalti_goal",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "final_goal",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "hat_trick",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "trauma_list",
+        {
+          "kind": "null"
+        }
+      ]
+    ]
+  },
+  "source_sha256": "2ef336e953b3176c771d3829669c9de11b21c4e3c21c8916a22039eedea26779"
+}

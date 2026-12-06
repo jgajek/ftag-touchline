@@ -1,0 +1,128 @@
+{
+  "source_sha256": "34cdb0987f3b6d371cc30f47e80820768a9aa0c23b30959572577c843e0916e7",
+  "skills": [
+    "atr",
+    "rlu",
+    "pfw",
+    "cfk",
+    "fps",
+    "kfw",
+    "fkr",
+    "bdf",
+    "cnk",
+    "crm",
+    "wps",
+    "hpr"
+  ],
+  "skill_parameters": {
+    "atr": {
+      "title": "skill_avoid_trick",
+      "use": 1.0,
+      "type": "evade",
+      "short": "atr",
+      "range": 1.0,
+      "offset": 0.0
+    },
+    "rlu": {
+      "title": "skill_roll_up",
+      "use": 1.0,
+      "type": "capture",
+      "short": "rlu",
+      "range": 1.0,
+      "offset": 1.0
+    },
+    "pfw": {
+      "title": "skill_pass_forward",
+      "use": 1.0,
+      "type": "pass",
+      "short": "pfw",
+      "range": 3.0,
+      "offset": 1.0
+    },
+    "cfk": {
+      "title": "skill_change_flank",
+      "use": 0.0,
+      "type": "pass",
+      "short": "cfk",
+      "range": 6.0,
+      "min_range": 5.0,
+      "capture_range": 1.0
+    },
+    "fps": {
+      "title": "skill_far_pass",
+      "use": 1.0,
+      "type": "pass",
+      "short": "fps",
+      "range": 5.0,
+      "min_range": 4.0
+    },
+    "kfw": {
+      "title": "skill_kick_forward",
+      "use": 1.0,
+      "type": "evade",
+      "short": "kfw",
+      "range": 3.0,
+      "min_range": 2.0
+    },
+    "fkr": {
+      "title": "skill_flank_run",
+      "use": 0.0,
+      "type": "mvball",
+      "short": "fkr",
+      "range": 4.0,
+      "min_range": 2.0
+    },
+    "bdf": {
+      "title": "skill_body_defense",
+      "use": 0.0,
+      "type": "control",
+      "short": "bdf",
+      "range": 1.0,
+      "a0": "cont",
+      "v0": 30.0,
+      "a1": "prec",
+      "v1": 15.0,
+      "a2": "pass",
+      "v2": 15.0
+    },
+    "cnk": {
+      "title": "skill_cannon_kick",
+      "use": 1.0,
+      "type": "kick",
+      "short": "cnk",
+      "range": 4.0
+    },
+    "crm": {
+      "title": "skill_corner_maple",
+      "use": 1.0,
+      "type": "kick",
+      "short": "crm",
+      "range": 4.0
+    },
+    "wps": {
+      "title": "skill_wall_pass",
+      "use": 0.0,
+      "type": "evade",
+      "short": "wps",
+      "range": 1.0
+    },
+    "hpr": {
+      "title": "skill_hard_pressing",
+      "use": 0.0,
+      "type": "capture",
+      "short": "hpr",
+      "range": 1.0,
+      "a0": "rlu"
+    }
+  },
+  "counters": {
+    "fps": "intercept",
+    "atr": "reaction",
+    "crm": "out_gk",
+    "cnk": "strong_gk"
+  },
+  "fullback": {
+    "damp_skill": 1.0,
+    "damp_skill2": 1.0
+  }
+}

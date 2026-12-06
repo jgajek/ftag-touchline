@@ -1,0 +1,32 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+let code=fs.readFileSync('src/rules.js','utf8')+'\nconst FTAGRules=globalThis.FTAGRules;\n';
+for(const f of ['allocation-profiles','role-training-data','role-profiles','roster-flexibility','club-advisor-engine','facility-advisor'])code+=fs.readFileSync('src/'+f+'.js','utf8')+'\n';
+const {ClubAdvisor,FacilityAdvisor}=new Function('module','window',code+'return {ClubAdvisor,FacilityAdvisor};')(undefined,undefined);
+const fixture=JSON.parse(fs.readFileSync('tests/fixtures/club-advisor.json','utf8'));
+const data=structuredClone(fixture.inputs),save=structuredClone(fixture.snapshot);
+data.resources={money:5000,glory:30,fans:100};save.resources=structuredClone(data.resources);
+save.facilities={improvements:{infirmary:0,base:10,junior_school:10,scout_center:10}};
+for(const p of save.players){p.age=33;p.contract=1;}
+for(const c of data.contracts)c.renewals=[1,3].map(years=>({years,label:`Add ${years} years`,cost:{cash:years*100,glory:0}}));
+const junior=save.players.find(p=>p.class===3);junior.age=19;
+const target={...structuredClone(junior),id:999999,name:'New attacker',level:30,giftedness:3,attributes:[100,1,1,70],skills:[{id:'skill_cannon_kick',level:3}]};
+data.targets=[{player:target,cost:{cash:2000,glory:0},source:'Transfer market'}];data.investments=[];
+data.facility_upgrades=[{id:'massagist',name:'Physiotherapist',current:0,cost:{cash:400,glory:5},benefit:'Reduces injury risk.'},{id:'infirmary',name:'Medical centre',current:0,cost:{cash:800,glory:5},benefit:'Adds staff capacity.'}];
+const before=JSON.stringify({data,save});
+const opts={cashReserve:0,gloryReserve:0},p=ClubAdvisor.plan(data,save,opts);
+assert(!p.renewalShortfall);assert(p.contracts.filter(c=>c.due).every(c=>c.funded));
+assert(p.recruits.some(t=>t.player.id===target.id),'joint plan includes useful recruitment');
+assert(p.projectAutomatic&&p.projectFunded,'facility funding is automatic, not a manual prerequisite');
+assert.deepEqual(p.project.cost,{cash:1200,glory:10},'capacity and follow-up staff share one allocation');
+let cash=p.reserve.cash+p.budget.cash+p.renewalSpend.cash+p.project.cost.cash,glory=p.reserve.glory+p.budget.glory+p.renewalSpend.glory+p.project.cost.glory;
+for(const t of p.recruits){cash+=t.cost.cash;glory+=t.cost.glory;}
+assert.deepEqual({cash,glory},{cash:5000,glory:30},'renewals, recruitment, facilities and free funds reconcile');
+assert(p.contracts.some(c=>c.funded&&c.chosen.years===1),'extra contract years cannot consume the other allocations');
+const upgradePlan={...p,budget:{cash:p.budget.cash+p.project.cost.cash,glory:p.budget.glory+p.project.cost.glory}};
+const facilities=FacilityAdvisor.analyse(data,save,upgradePlan);
+assert(facilities.candidates.find(c=>c.id===p.project.id).affordable,'facility screen sees its existing allocation without double charging');
+assert.equal(JSON.stringify({data,save}),before,'joint plan is read-only');
+const none=ClubAdvisor.plan(data,save,{...opts,project:'none'});assert(!none.projectFunded);assert(none.recruits.length);
+data.resources.money=0;for(const c of data.contracts)c.offers=[{id:'future',cash:10000000,glory:1000,buyer:'Buyer'}];
+const poor=ClubAdvisor.plan(data,save,opts);assert(poor.renewalShortfall);assert.equal(poor.recruits.length,0);assert(!poor.projectFunded);
+console.log('PASS: key renewals, recruitment and bundled facility upgrades share both balances before optional extra years; future sales are excluded.');

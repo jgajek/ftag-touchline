@@ -1,0 +1,113 @@
+{
+  "sources": {
+    "research\\script_campaign_def_match_type.table": "0b411c35178e1a480ae70db53997a29b42de3762c677edf04427a8bf36a06d32",
+    "research\\script_tactic_def_param.table": "299c9db2f6d8af2dc745e2ce30ad5b56b2413b921842d98107b319f0eb6753ab",
+    "research\\script_campaign_def_managerMain.table.json": "4e48bdc656a8e7dae1a6755bae109c8ac920229fed86152875e24c00fa1073ef"
+  },
+  "half_duration": 45.0,
+  "halves": 2,
+  "actions_per_turn": 3,
+  "competitions": {
+    "amateur": {
+      "game_type": "single_campaign",
+      "use_wait": false,
+      "gain_class_exp": 1.0,
+      "injuries_enabled": true,
+      "halftime_energy": 8.0,
+      "penalty_kicks": null,
+      "nationality_quota": true
+    },
+    "third": {
+      "game_type": "single_campaign",
+      "use_wait": false,
+      "gain_class_exp": 1.0,
+      "injuries_enabled": true,
+      "halftime_energy": 8.0,
+      "penalty_kicks": null,
+      "nationality_quota": true
+    },
+    "second": {
+      "game_type": "single_campaign",
+      "use_wait": false,
+      "gain_class_exp": 1.0,
+      "injuries_enabled": true,
+      "halftime_energy": 8.0,
+      "penalty_kicks": null,
+      "nationality_quota": true
+    },
+    "first": {
+      "game_type": "single_campaign",
+      "use_wait": false,
+      "gain_class_exp": 1.0,
+      "injuries_enabled": true,
+      "halftime_energy": 8.0,
+      "penalty_kicks": null,
+      "nationality_quota": true
+    },
+    "premier": {
+      "game_type": "single_campaign",
+      "use_wait": false,
+      "gain_class_exp": 1.0,
+      "injuries_enabled": true,
+      "halftime_energy": 8.0,
+      "penalty_kicks": null,
+      "nationality_quota": true
+    },
+    "prestige": {
+      "game_type": "single_cup_prestige",
+      "use_wait": false,
+      "gain_class_exp": 1.0,
+      "injuries_enabled": true,
+      "halftime_energy": 8.0,
+      "penalty_kicks": 5,
+      "nationality_quota": true
+    },
+    "national": {
+      "game_type": "single_cup_national",
+      "use_wait": false,
+      "gain_class_exp": 1.0,
+      "injuries_enabled": true,
+      "halftime_energy": 8.0,
+      "penalty_kicks": 5,
+      "nationality_quota": true
+    },
+    "main_cup": {
+      "game_type": "single_cup_main",
+      "use_wait": false,
+      "gain_class_exp": 1.0,
+      "injuries_enabled": true,
+      "halftime_energy": 8.0,
+      "penalty_kicks": 5,
+      "nationality_quota": false
+    },
+    "extra_cup": {
+      "game_type": "single_cup_extra",
+      "use_wait": false,
+      "gain_class_exp": 1.0,
+      "injuries_enabled": true,
+      "halftime_energy": 8.0,
+      "penalty_kicks": 5,
+      "nationality_quota": false
+    },
+    "third_cup": {
+      "game_type": "single_cup_third",
+      "use_wait": false,
+      "gain_class_exp": 1.0,
+      "injuries_enabled": true,
+      "halftime_energy": 8.0,
+      "penalty_kicks": 5,
+      "nationality_quota": false
+    },
+    "world_club": {
+      "game_type": "single_cup_world",
+      "use_wait": false,
+      "gain_class_exp": 1.0,
+      "injuries_enabled": true,
+      "halftime_energy": 8.0,
+      "penalty_kicks": 5,
+      "nationality_quota": false
+    }
+  },
+  "substitutions": 5,
+  "nationality_default": 6.0
+}

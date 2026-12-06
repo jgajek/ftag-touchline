@@ -1,0 +1,18 @@
+{
+  "action": {
+    "title": "action_trick_move",
+    "type": "move",
+    "range": 3.0
+  },
+  "action_energy": {
+    "title": "action_trick_move",
+    "d0": 4.0,
+    "d1": 0.0,
+    "d2": 0.0
+  },
+  "reaction_energy": {
+    "d0": 2.0,
+    "d1": 2.0,
+    "d2": 0.0
+  }
+}

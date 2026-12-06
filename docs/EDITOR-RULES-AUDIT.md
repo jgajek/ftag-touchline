@@ -1,0 +1,19 @@
+# Player editing rule audit
+
+Scope: the locally installed FTG rules and supported GameData2 campaigns. This audit does not establish completion of the play-simulator coverage.
+
+| Requirement | Current implementation | Verification |
+| --- | --- | --- |
+| Block talents unavailable at the player's tier | editor::native_talent_limits, validate_talent_unlock and player_rules::Train enforce native slot/rank limits. Tier 0 has none; tier 1 has one rank-1 talent. Universal/specialist tier-2 limits follow learned Talent medals. Initialization markers are preserved. | Native skill_limits in initial-talent-audit-native.txt; editor unit tests; development-constraints-audit.txt; player-rules-final-audit.txt. |
+| Only 2× positional XP is directly editable | Tree::write and RuleAction::Rates reject XP/training perk changes. The counter changes special_bonus only. UI exposes bonus-match count individually and in bulk. | development-constraints-audit.txt exercises whole-squad counters 0, 1, 30 and 1,000,000 and rejects both perk overrides and arbitrary rate fields. positional-xp-final-audit.txt exercises staging and clearing through the UI and actual Rust replay. |
+| Basic-class promotion creates a legal initial talent draw | Class promotion updates class/plan, spends or grants required specialization XP, and creates the native weighted three-choice draw when rebuilding is needed. A stable local repair generator makes cancelled previews repeatable. It does not claim to reproduce an unavailable running-game global RNG. | Native class_upgrade/createSkillPlan source and raw instructions in initial-talent-audit-native.txt; player-rules-final-audit.txt; talent-training-final-audit.txt. |
+| Talent selection starts consistent training | Native training action uses draw position, giftedness and learned training-time medals. Only one course can run. Caps and unlocked next rank apply. | talent-training-final-audit.txt checks selection, automatic supporting training, locked second slot, cancellation, stable draw and final Rust replay; development-constraints-audit.txt checks direct API rejection. |
+| Preserve unrelated save data and source files | Editing previews operate on in-memory bytes; original source hashes are checked by the API audit. XP counter edits preserve talents, attributes, class progress, levels and resources. | development-constraints-audit.txt and player-rules-final-audit.txt. |
+
+The final draw audit corrected the native strict weighted-boundary comparison (v > cumulative), including its zero-draw default index. Native FloatRnd and float32 summation are shared with the simulator. Source-derived exact-boundary regression tests pass with the full 571-test backend suite (talent-draw-audit-tests.txt).
+
+The script can substitute nationality interception weights. The captured installed nation_skill_def table is empty, so no such substitution applies to that capture/installation. The resolved capture is recorded in talent-nationality-audit.json; this is not a claim about other game builds or DLC configurations.
+
+Release build evidence: editor-rules-audit-build.txt. Browser/save checks use a copied campaign under test-output and do not send edits to the running game.
+
+Current-build revalidation: the preview_action release example rebuilt successfully (goal-editor-current-build.txt). The direct API audit passes again for full-squad 2× counters, arbitrary-rate/perk rejection, tier/slot/training constraints and unchanged source hash (goal-current-development-constraints.txt). Native-backed browser checks pass again for the basic promotion three-choice draw, locked second slot, training selection, stable cancellation and supporting training (goal-current-talent-training-flow.txt), and bulk positional-XP setting/clearing with unrelated player data preserved (goal-current-positional-xp-flow.txt).

@@ -1,0 +1,22 @@
+{
+  "source_sha256": "34cdb0987f3b6d371cc30f47e80820768a9aa0c23b30959572577c843e0916e7",
+  "actions": {
+    "action_evade": {
+      "title": "action_evade",
+      "type": "evade",
+      "p0": "cont",
+      "p1": "atak",
+      "range": 1.0
+    },
+    "action_evade2": {
+      "title": "action_evade2",
+      "type": "evade",
+      "p0": "cont",
+      "p1": "atak",
+      "range": 2.0,
+      "p0%": 1.0,
+      "p1%": 0.5,
+      "gate_zone": 10.0
+    }
+  }
+}

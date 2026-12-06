@@ -1,0 +1,6 @@
+{
+  "forward_limit": 3,
+  "top_df_width_bonus": 15.0,
+  "top_mf_width_bonus": 15.0,
+  "top_fw_width_bonus": 15.0
+}

@@ -1,0 +1,450 @@
+{
+  "classes": {
+    "gk": {
+      "short": "gk",
+      "base": null,
+      "exp": "gk"
+    },
+    "df": {
+      "short": "df",
+      "base": null,
+      "exp": "cd"
+    },
+    "mf": {
+      "short": "mf",
+      "base": null,
+      "exp": "cm"
+    },
+    "fw": {
+      "short": "fw",
+      "base": null,
+      "exp": "cf"
+    },
+    "cd": {
+      "short": "cd",
+      "base": "df",
+      "exp": null
+    },
+    "rd": {
+      "short": "rd",
+      "base": "df",
+      "exp": null
+    },
+    "ld": {
+      "short": "ld",
+      "base": "df",
+      "exp": null
+    },
+    "sw": {
+      "short": "sw",
+      "base": "df",
+      "exp": null
+    },
+    "cm": {
+      "short": "cm",
+      "base": "mf",
+      "exp": null
+    },
+    "rm": {
+      "short": "rm",
+      "base": "mf",
+      "exp": null
+    },
+    "lm": {
+      "short": "lm",
+      "base": "mf",
+      "exp": null
+    },
+    "dm": {
+      "short": "dm",
+      "base": "mf",
+      "exp": null
+    },
+    "am": {
+      "short": "am",
+      "base": "mf",
+      "exp": null
+    },
+    "cf": {
+      "short": "cf",
+      "base": "fw",
+      "exp": null
+    },
+    "rf": {
+      "short": "rf",
+      "base": "fw",
+      "exp": null
+    },
+    "lf": {
+      "short": "lf",
+      "base": "fw",
+      "exp": null
+    }
+  },
+  "class_order": [
+    "gk",
+    "sw",
+    "cd",
+    "ld",
+    "rd",
+    "dm",
+    "cm",
+    "am",
+    "lm",
+    "rm",
+    "cf",
+    "lf",
+    "rf"
+  ],
+  "max_generic": 18.0,
+  "max_special": 21.0,
+  "compatible_basic": {
+    "gk": [
+      "gk",
+      "df"
+    ],
+    "df": [
+      "gk",
+      "df",
+      "mf"
+    ],
+    "mf": [
+      "df",
+      "mf",
+      "fw"
+    ],
+    "fw": [
+      "mf",
+      "fw"
+    ]
+  },
+  "class_next": {
+    "cd": [
+      "rd",
+      "ld",
+      "sw",
+      "dm",
+      "cm"
+    ],
+    "rd": [
+      "cd",
+      "rm",
+      "sw",
+      "ld",
+      "dm",
+      "cm"
+    ],
+    "ld": [
+      "cd",
+      "lm",
+      "sw",
+      "rd",
+      "dm",
+      "cm"
+    ],
+    "sw": [
+      "cd",
+      "rd",
+      "ld",
+      "dm"
+    ],
+    "cm": [
+      "rm",
+      "lm",
+      "am",
+      "dm",
+      "ld",
+      "rd"
+    ],
+    "rm": [
+      "cm",
+      "am",
+      "dm",
+      "rd",
+      "rf",
+      "lm"
+    ],
+    "lm": [
+      "cm",
+      "am",
+      "dm",
+      "ld",
+      "lf",
+      "rm"
+    ],
+    "dm": [
+      "cm",
+      "lm",
+      "rm",
+      "cd",
+      "rd",
+      "ld"
+    ],
+    "am": [
+      "cm",
+      "lm",
+      "rm",
+      "cf",
+      "rf",
+      "lf"
+    ],
+    "cf": [
+      "rf",
+      "lf",
+      "am",
+      "cm",
+      "lm",
+      "rm"
+    ],
+    "rf": [
+      "cf",
+      "rm",
+      "am",
+      "lf"
+    ],
+    "lf": [
+      "cf",
+      "lm",
+      "am",
+      "rf"
+    ]
+  },
+  "learning_columns": [
+    [
+      "lf",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "rf"
+    ],
+    [
+      "lf",
+      "lf",
+      "lf",
+      "cf",
+      "cf",
+      "cf",
+      "rf",
+      "rf",
+      "rf"
+    ],
+    [
+      "lf",
+      "lf",
+      "lf",
+      "cf",
+      "cf",
+      "cf",
+      "rf",
+      "rf",
+      "rf"
+    ],
+    [
+      "lf",
+      "lf",
+      "lf",
+      "cf",
+      "cf",
+      "cf",
+      "rf",
+      "rf",
+      "rf"
+    ],
+    [
+      "lm",
+      "lm",
+      "lm",
+      "am",
+      "am",
+      "am",
+      "rm",
+      "rm",
+      "rm"
+    ],
+    [
+      "lm",
+      "lm",
+      "lm",
+      "am",
+      "am",
+      "am",
+      "rm",
+      "rm",
+      "rm"
+    ],
+    [
+      "lm",
+      "lm",
+      "lm",
+      "cm",
+      "cm",
+      "cm",
+      "rm",
+      "rm",
+      "rm"
+    ],
+    [
+      "lm",
+      "lm",
+      "lm",
+      "dm",
+      "dm",
+      "dm",
+      "rm",
+      "rm",
+      "rm"
+    ],
+    [
+      "ld",
+      "ld",
+      "dm",
+      "dm",
+      "dm",
+      "dm",
+      "dm",
+      "rd",
+      "rd"
+    ],
+    [
+      "ld",
+      "ld",
+      "ld",
+      "cd",
+      "cd",
+      "cd",
+      "rd",
+      "rd",
+      "rd"
+    ],
+    [
+      "ld",
+      "ld",
+      "ld",
+      "sw",
+      "sw",
+      "sw",
+      "rd",
+      "rd",
+      "rd"
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      "gk",
+      null,
+      null,
+      null,
+      null
+    ]
+  ],
+  "awards": {
+    "default": {
+      "fail": 2.0,
+      "success": 1.0,
+      "success2": 5.0
+    },
+    "action_lofted_pass": {
+      "fail": 2.0,
+      "success": 5.0
+    },
+    "action_pressing": {
+      "success": 1.0
+    },
+    "action_move": {
+      "success": 1.0
+    },
+    "action_move_ball": {
+      "success": 1.0
+    },
+    "reaction_move": {
+      "success": 1.0
+    },
+    "action_swap": {
+      "success": 1.0
+    },
+    "corner_push": {
+      "fail": 1.0,
+      "success": 3.0
+    },
+    "struggle": {
+      "fail": 2.0,
+      "success": 5.0
+    },
+    "crossing": {
+      "fail": 2.0,
+      "success": 5.0
+    },
+    "intercept": {
+      "fail": 1.0,
+      "success": 5.0
+    },
+    "protect": {
+      "fail": 2.0,
+      "success": 5.0
+    },
+    "penalti": {
+      "fail": 2.0,
+      "success": 1.0,
+      "success2": 5.0
+    }
+  },
+  "gk_bonus": 1.5,
+  "special_bonus": 2.0,
+  "scouting_match_action": 0.019999999552965164,
+  "flank_score": {
+    "intercept": 1.0,
+    "avoid": 0.5
+  },
+  "long_pass_score": {
+    "intercept": 1.0,
+    "kick": 1.0
+  },
+  "gk_save_score": 1.5,
+  "df_save_score": 1.0,
+  "goal_score": 3.0,
+  "self_goal_score": -1.0,
+  "gk_suffer_score": -1.0,
+  "throw_score": {
+    "intercept": 1.0,
+    "struggle": 0.5,
+    "throw": 0.5
+  },
+  "cross_score": {
+    "intercept": 0.5,
+    "kick": 1.0,
+    "struggle": 0.5,
+    "goal": 1.5
+  },
+  "goal_pass_score": 0.5,
+  "goal_throw_score": 1.0,
+  "corner_push_energy": {
+    "attack": 4.0,
+    "defense": 3.0
+  },
+  "movement_energy": {
+    "action_move": {
+      "d0": 4.0,
+      "d1": 4.0
+    },
+    "action_move_ball": {
+      "d0": 4.0,
+      "d1": 4.0
+    },
+    "action_evade": {
+      "d0": 7.0,
+      "d1": 6.0
+    }
+  },
+  "attribute_energy": {
+    "prec": 2.0,
+    "pass": 2.0,
+    "atak": 2.0,
+    "cont": 2.0
+  }
+}

@@ -1,0 +1,517 @@
+{
+  "competitions": [
+    "amateur",
+    "third",
+    "second",
+    "first",
+    "premier",
+    "prestige",
+    "national",
+    "main_cup",
+    "extra_cup",
+    "world_club",
+    "world_qual",
+    "world_final",
+    "cont_qual",
+    "cont_final",
+    "third_cup"
+  ],
+  "stat": {
+    "kind": "table",
+    "value": [
+      [
+        "year",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 0.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "league",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 0.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "save",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "capture",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "pass",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "goal",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "best",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "match",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "trauma",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "absent",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "card1",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "card2",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "penalti_goal",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "final_goal",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "hat_trick",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "trophy",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "lead_gk",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 0.0
+              }
+            ],
+            [
+              "lead",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "lead_df",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 0.0
+              }
+            ],
+            [
+              "lead",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "lead_mf",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 0.0
+              }
+            ],
+            [
+              "lead",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "lead_fw",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 0.0
+              }
+            ],
+            [
+              "lead",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "lead_best",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 0.0
+              }
+            ],
+            [
+              "lead",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "external",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 0.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "trauma_list",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 0.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "nation_call",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  "chart": {
+    "kind": "table",
+    "value": [
+      [
+        "save",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "capture",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "pass",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "goal",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        "best",
+        {
+          "kind": "table",
+          "value": [
+            [
+              "counter",
+              {
+                "kind": "number",
+                "value": 1.0
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  "circle": {
+    "kind": "table",
+    "value": [
+      [
+        "match",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "match_prev",
+        {
+          "kind": "null"
+        }
+      ]
+    ]
+  },
+  "circle_max_age": 24.0
+}

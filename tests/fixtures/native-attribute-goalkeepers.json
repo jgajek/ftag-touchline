@@ -1,0 +1,100 @@
+[
+  {
+    "model": {
+      "base": [
+        2.999999932944774,
+        3.999999910593033,
+        15.000000596046448,
+        7.000000029802322
+      ],
+      "class": "gk",
+      "goalkeeper": true,
+      "has_ball": false,
+      "interception": 0,
+      "position": [
+        0,
+        3
+      ],
+      "red_cards": 0,
+      "strong_flank_nation": false,
+      "team": 0,
+      "team_turn": false,
+      "tier": 0,
+      "universal_nation": false
+    },
+    "energy": 98.0,
+    "weather": "normal",
+    "observed": [
+      3.0,
+      4.0,
+      7.5,
+      7.0
+    ],
+    "patches": [
+      {
+        "attribute_delta": [
+          0.0,
+          0.0,
+          -7.500000298023224,
+          0.0
+        ],
+        "boost_param": 0.0,
+        "id": "class_bonus_gk",
+        "initial_skill_delta": 0.0,
+        "modeled": true,
+        "passive_skill_delta": 0.0,
+        "source": null,
+        "turn_age": null
+      }
+    ]
+  },
+  {
+    "model": {
+      "base": [
+        0.9999999776482582,
+        2.999999932944774,
+        12.999999523162842,
+        5.999999865889549
+      ],
+      "class": "gk",
+      "goalkeeper": true,
+      "has_ball": false,
+      "interception": 0,
+      "position": [
+        11,
+        3
+      ],
+      "red_cards": 0,
+      "strong_flank_nation": false,
+      "team": 1,
+      "team_turn": true,
+      "tier": 0,
+      "universal_nation": false
+    },
+    "energy": 98.0,
+    "weather": "normal",
+    "observed": [
+      1.0,
+      3.0,
+      6.5,
+      6.0
+    ],
+    "patches": [
+      {
+        "attribute_delta": [
+          0.0,
+          0.0,
+          -6.499999761581421,
+          0.0
+        ],
+        "boost_param": 0.0,
+        "id": "class_bonus_gk",
+        "initial_skill_delta": 0.0,
+        "modeled": true,
+        "passive_skill_delta": 0.0,
+        "source": null,
+        "turn_age": null
+      }
+    ]
+  }
+]

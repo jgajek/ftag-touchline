@@ -1,0 +1,64 @@
+name: Windows release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify tag and versions
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          ./scripts/check-version.ps1 -Tag $env:RELEASE_TAG
+          New-Item -ItemType Directory -Path test-output -Force | Out-Null
+      - name: Rust library tests
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml --lib
+      - name: Advisor and allocation tests
+        shell: pwsh
+        run: |
+          foreach ($test in @('allocation', 'allocation-profiles', 'club-advisor-engine', 'facility-advisor')) {
+            node "tests/$test.cjs"
+            if ($LASTEXITCODE -ne 0) { throw "$test failed" }
+          }
+      - name: Install NSIS
+        shell: pwsh
+        run: |
+          choco install nsis --no-progress -y
+          if ($LASTEXITCODE -ne 0) { throw 'NSIS installation failed' }
+      - name: Build installer and portable archive
+        shell: pwsh
+        run: ./scripts/package-release.ps1 -NsisPath 'C:/Program Files (x86)/NSIS/makensis.exe'
+      - name: Verify installation and uninstallation
+        shell: pwsh
+        run: ./tests/installer-roundtrip.ps1
+      - name: Preserve release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Touchline-${{ github.ref_name }}-windows-x64
+          path: |
+            dist/Touchline-Setup-*.exe
+            dist/Touchline-*-windows-x64.zip
+            dist/Touchline-*-release-notes.md
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+      - name: Publish versioned prerelease
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          $version = $env:RELEASE_TAG.Substring(1)
+          gh release create $env:RELEASE_TAG --verify-tag --prerelease --title "Touchline $version" --notes-file "releases/$version.md" "dist/Touchline-Setup-$version.exe" "dist/Touchline-$version-windows-x64.zip" "dist/Touchline-$version-release-notes.md" dist/SHA256SUMS.txt
+          if ($LASTEXITCODE -ne 0) { throw 'GitHub release creation failed' }

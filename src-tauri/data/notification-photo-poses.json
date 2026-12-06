@@ -1,0 +1,11 @@
+[
+  ["enter", 28],
+  ["leave", 26],
+  ["leave_happy", 21],
+  ["leave_sad", 20],
+  ["leave_tired", 20],
+  ["leave_trauma", 20],
+  ["card1", 20],
+  ["card2", 20],
+  ["trauma", 20]
+]

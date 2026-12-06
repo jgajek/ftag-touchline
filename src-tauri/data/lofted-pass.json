@@ -1,0 +1,38 @@
+{
+  "lofted": {
+    "aim": [
+      25.0,
+      35.0,
+      60.0,
+      110.0
+    ],
+    "aim_plus": [
+      15.0,
+      25.0,
+      50.0,
+      95.0
+    ],
+    "flank_out_chance": 0.20000000298023224,
+    "bounce_range": 1.0,
+    "take_effect": [
+      [
+        "a",
+        "cont"
+      ],
+      [
+        "v",
+        -10.0
+      ]
+    ]
+  },
+  "energy": {
+    "kick": 6.0,
+    "intercept": 5.0,
+    "struggle": 5.0
+  },
+  "score": {
+    "intercept": 1.0,
+    "struggle": 1.0,
+    "throw": 0.5
+  }
+}

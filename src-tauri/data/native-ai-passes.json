@@ -1,0 +1,98 @@
+{
+  "source_sha256": "34cdb0987f3b6d371cc30f47e80820768a9aa0c23b30959572577c843e0916e7",
+  "actions": {
+    "action_lofted_pass": {
+      "title": "action_lofted_pass",
+      "type": "pass",
+      "p0": "pass",
+      "range": 5.0,
+      "min_range": 2.0
+    },
+    "action_throw_in": {
+      "title": "action_throw_in",
+      "type": "pass",
+      "p0": 100.0,
+      "p1": "talent",
+      "range": 1.0
+    }
+  },
+  "lofted_pass": {
+    "aim": [
+      25.0,
+      35.0,
+      60.0,
+      110.0
+    ],
+    "aim_plus": [
+      15.0,
+      25.0,
+      50.0,
+      95.0
+    ],
+    "flank_out_chance": 0.20000000298023224,
+    "bounce_range": 1.0,
+    "take_effect": {
+      "a": "cont",
+      "v": -10.0
+    }
+  },
+  "skill_head_play": {
+    "intercept_lofted_pass": {
+      "base": 25.0,
+      "level": 4.0,
+      "level_genius": 0.0
+    },
+    "struggle_lofted_pass": {
+      "base": 25.0,
+      "level": 4.0,
+      "level_genius": 0.0
+    },
+    "kick_out": {
+      "base": 25.0,
+      "level": 4.0,
+      "level_genius": 0.0
+    },
+    "pass": {
+      "base": 25.0,
+      "level": 4.0,
+      "level_genius": 0.0
+    },
+    "kick": {
+      "base": 25.0,
+      "level": 4.0,
+      "level_genius": 0.0
+    },
+    "crossing1": {
+      "base": 25.0,
+      "level": 4.0,
+      "level_genius": 0.0
+    },
+    "crossing2": {
+      "base": 18.0,
+      "level": 3.0,
+      "level_genius": 0.0
+    },
+    "crossing3": {
+      "base": 12.0,
+      "level": 2.0,
+      "level_genius": 0.0
+    },
+    "crossing_wall": {
+      "base": 25.0,
+      "level": 4.0,
+      "level_genius": 0.0
+    }
+  },
+  "skill_out_gk": {
+    "struggle_lofted_pass": {
+      "base": 25.0,
+      "level": 4.0,
+      "level_genius": 0.0
+    },
+    "crossing_defense": {
+      "base": 0.0,
+      "level": 4.0,
+      "level_genius": 0.0
+    }
+  }
+}

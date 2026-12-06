@@ -1,0 +1,8 @@
+{
+  "source_sha256": "dd73d5e156729b74483e9f2b729c33ad997f516b7c29c5423f98f5f27292598c",
+  "kick": {
+    "trick_fine": -10.0,
+    "trick_threshold": 1.0,
+    "max_value": 200.0
+  }
+}

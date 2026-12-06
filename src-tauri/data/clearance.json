@@ -1,0 +1,62 @@
+{
+  "normal": {
+    "title": "action_kick_out",
+    "type": "kickout",
+    "p0": "pass",
+    "range": 3.0,
+    "aim": 150.0,
+    "show_zone": 1.0
+  },
+  "out": {
+    "title": "kick_out.out",
+    "type": "kickout",
+    "p0": "pass",
+    "range": 5.0,
+    "min_range": 1.0,
+    "aim": [
+      20.0,
+      30.0,
+      50.0,
+      70.0
+    ],
+    "offset": 1.0,
+    "a0": "crea",
+    "v0": 0.0,
+    "a1": "prec",
+    "v1": 0.0,
+    "a2": "cont",
+    "v2": -10.0
+  },
+  "corner": {
+    "title": "kick_out.corner",
+    "type": "kickout",
+    "p0": "pass",
+    "range": 4.0,
+    "aim": 70.0,
+    "offset": 1.0,
+    "a0": "crea",
+    "v0": 0.0,
+    "a1": "prec",
+    "v1": 0.0,
+    "a2": "cont",
+    "v2": -10.0
+  },
+  "head": {
+    "title": "head_kick_out",
+    "p0": "head",
+    "p1": "atak",
+    "range": 2.0
+  },
+  "potential": {
+    "base": 25.0,
+    "level": 4.0,
+    "level_genius": 0.0
+  },
+  "energy": {
+    "title": "action_kick_out",
+    "d0": 3.0,
+    "d1": 0.0,
+    "d2": 0.0
+  },
+  "defender_energy": 2.0
+}

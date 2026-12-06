@@ -1,0 +1,27 @@
+{
+  "origin": "Fresh virtual saved-lineup Legia-Lech fixture; not an observed native capture",
+  "source_sha256": "d68f36dd1f08a38439cfb1adc27d569e638e65ef78db04fc7dd535f16de2faed",
+  "teams": [
+    5203,
+    6204
+  ],
+  "action_seed": 11475,
+  "global_seed": 771,
+  "tour": 21,
+  "fixture_sha256": "37ee5c501a9166b67387b9c389e139f2355b20879fb822a74134cc7aa2efc3b4",
+  "saved_field_placements": 11,
+  "loaded_players": 9,
+  "unavailable_manage_ids": [
+    4,
+    17
+  ],
+  "actual_manager_levels": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "fame": [
+    26
+  ]
+}

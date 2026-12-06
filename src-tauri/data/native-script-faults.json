@@ -1,0 +1,24 @@
+{
+  "binary_sha256": "ba1f439291aebd5a851a59bb9f0bff20d57db5a31ec528f18c2a71ecc4acf7f7",
+  "inference": "Conditional fatal path if the malformed command and audited runtime configuration match.",
+  "required_runtime_conditions": {
+    "logger_error_callback": "0x1403760d0",
+    "logger_abort_context_nonzero": true
+  },
+  "observed_runtime": {
+    "group_flags": "0x4000",
+    "logger_abort_context_nonzero": true,
+    "error_callback": "0x1403760d0"
+  },
+  "fatal_entry": "0x140338130",
+  "fatal_null_write": "0x14033953b",
+  "live_fault_invoked": false,
+  "evidence": [
+    "test-output/native-error-callback-runtime.json",
+    "research/native-vm-live-error-logger-decompilation.json",
+    "research/native-vm-live-debug-dispatch-decompilation.json",
+    "research/native-vm-fatal-null-store-instructions.json",
+    "research/native-vm-fatal-r14-dataflow.json",
+    "test-output/native-free-kick-command-payload-source.txt"
+  ]
+}

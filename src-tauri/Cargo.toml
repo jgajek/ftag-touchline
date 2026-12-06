@@ -1,0 +1,105 @@
+[package]
+name = "ftag-editor"
+version = "0.23.27"
+edition = "2021"
+description = "Local Football, Tactics & Glory save editor"
+
+[lib]
+name = "ftag_editor"
+
+[features]
+default = ["desktop"]
+desktop = ["dep:tauri", "dep:windows-sys", "dep:dirs", "dep:image", "dep:base64", "native-map-cow", "runtime-values-cow", "native-opposing-occupancy", "follow-priority-preparations", "possession-cache-isolation", "wing-kickoff-review", "coordinated-tactic-order", "refunded-outlet-prior", "preparation-prefix-reuse"]
+custom-protocol = ["tauri/custom-protocol"]
+search-profile = []
+# Share an exact pre-60 opening between late tactical trials; desktop.
+preparation-prefix-reuse = []
+# Inspect attacking ground-pass recipients after earned extra actions; desktop.
+refunded-outlet-prior = []
+# Offline comparison: refine the strongest completed same-context plan.
+follow-incumbent-seed = []
+# Offline comparison: re-evaluate a completed same-kickoff foreign-priority plan.
+follow-priority-portfolio = ["follow-incumbent-seed"]
+# Offline comparison: keep objective-keyed private preparations across priorities.
+follow-priority-reuse = ["follow-priority-portfolio"]
+# Share private preparations across priorities, preserving cold seeds; desktop.
+follow-priority-preparations = ["follow-priority-cache"]
+# Offline comparison: append a foreign candidate after the ordinary review.
+follow-priority-append = ["follow-priority-portfolio"]
+# Retain completed plans and cheaply recheck newly learned strategies on warm
+# requests. Cold refinement ordering stays unchanged; included in desktop.
+follow-priority-cache = ["follow-priority-portfolio"]
+# Offline comparison: prefer defensive proposals with fewer power-shot tradeoffs.
+follow-power-order = []
+# Offline cache experiment; unchanged logical search budgets and candidate order.
+reserve-root-reuse = []
+# Offline early-prefix collector; includes the cheaper existing-root shortcut.
+reserve-early-reuse = ["reserve-root-reuse"]
+# Offline substitution ranking experiment; never enabled by the desktop feature.
+manager-duty-research = []
+# One role-aware wing kickoff comparison within unused broader-review budget.
+wing-kickoff-review = []
+# Coordinate existing tactics when a completed wing formation can be reused.
+coordinated-tactic-order = ["wing-kickoff-review", "possession-exit-review"]
+# Diagnostic counters; enabling this never changes a policy by itself.
+native-reply-review = []
+# Optional shot-exit capability, chosen only by a complete-match tactic trial.
+possession-exit-review = []
+# Offline cache partition: one tactic replay cannot evict four ordinary replays.
+possession-cache-isolation = ["possession-exit-review"]
+# Offline: revisit one observed restart policy after full Follow refinement.
+follow-restart-review = []
+# Offline experiment only: broaden an explicitly enabled human review to health hazards.
+native-reply-risk = ["native-reply-review"]
+native-map-cow = []
+# Native opposing occupancy after cohort reloads; included in the desktop engine.
+native-opposing-occupancy = []
+# Offline human support/cross review, limited to unused ordinary replay budget.
+heading-support-review = []
+# Read-only research telemetry; never selects or executes a match decision.
+crossing-audit = []
+# Retained for frozen research commands; the serialized runtime option controls review.
+setpiece-route-review = []
+# Offline proof experiment; no product policy change until measured.
+setpiece-no-change-inspection = []
+# Offline comparison: generate one automatic-recipient cross per delivery tile.
+canonical-crosses = []
+# Retain every cross choice but share its immutable scene until replay.
+shared-cross-candidates = []
+# Offline comparison: share retained runtime trees until their first mutation.
+runtime-values-cow = ["native-map-cow"]
+
+[dependencies]
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+crc32fast = "1"
+sha2 = "0.10"
+tauri = { version = "2", optional = true }
+windows-sys = { version = "0.61", optional = true, features = ["Win32_UI_Controls_Dialogs", "Win32_Foundation", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Diagnostics_Debug", "Win32_System_Threading"] }
+dirs = { version = "7", optional = true }
+base64 = { version = "0.22", optional = true }
+image = { version = "0.25", optional = true, default-features = false, features = ["png", "jpeg", "webp", "tga"] }
+
+[build-dependencies]
+tauri-build = { version = "2" }
+
+[[bin]]
+name = "ftag-editor"
+path = "src/main.rs"
+required-features = ["desktop"]
+
+[[example]]
+name = "audit_roster"
+required-features = ["desktop"]
+
+[[example]]
+name = "audit_preparation_prefix_reuse"
+required-features = ["desktop", "preparation-prefix-reuse"]
+
+[[example]]
+name = "evaluate_crossing_execution"
+required-features = ["crossing-audit"]
+
+[[example]]
+name = "evaluate_crossing_ready"
+required-features = ["crossing-audit"]

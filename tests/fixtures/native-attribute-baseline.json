@@ -1,0 +1,645 @@
+{
+  "source": "Read-only native match capture 2026-11-09; observed values come from live param, inverse-condition UI normalization then restored conditions. Goalkeepers excluded because their known patches follow this pre-patch stage.",
+  "players": [
+    {
+      "model": {
+        "base": [
+          1.9999999552965164,
+          3.999999910593033,
+          10.999999940395355,
+          5.999999865889549
+        ],
+        "class": "df",
+        "goalkeeper": false,
+        "has_ball": false,
+        "interception": 0,
+        "position": [
+          2,
+          1
+        ],
+        "red_cards": 0,
+        "strong_flank_nation": false,
+        "team": 0,
+        "team_turn": false,
+        "tier": 0,
+        "universal_nation": false
+      },
+      "energy": 90.0,
+      "weather": "normal",
+      "observed": [
+        2.0,
+        4.0,
+        11.0,
+        6.0
+      ]
+    },
+    {
+      "model": {
+        "base": [
+          0.9999999776482582,
+          3.999999910593033,
+          12.999999523162842,
+          7.999999821186066
+        ],
+        "class": "df",
+        "goalkeeper": false,
+        "has_ball": false,
+        "interception": 0,
+        "position": [
+          2,
+          2
+        ],
+        "red_cards": 0,
+        "strong_flank_nation": false,
+        "team": 0,
+        "team_turn": false,
+        "tier": 0,
+        "universal_nation": false
+      },
+      "energy": 94.0,
+      "weather": "normal",
+      "observed": [
+        1.0,
+        4.0,
+        13.0,
+        8.0
+      ]
+    },
+    {
+      "model": {
+        "base": [
+          1.9999999552965164,
+          5.000000074505806,
+          15.000000596046448,
+          3.999999910593033
+        ],
+        "class": "df",
+        "goalkeeper": false,
+        "has_ball": false,
+        "interception": 0,
+        "position": [
+          2,
+          3
+        ],
+        "red_cards": 0,
+        "strong_flank_nation": false,
+        "team": 0,
+        "team_turn": false,
+        "tier": 0,
+        "universal_nation": false
+      },
+      "energy": 84.0,
+      "weather": "normal",
+      "observed": [
+        2.0,
+        5.0,
+        15.0,
+        4.0
+      ]
+    },
+    {
+      "model": {
+        "base": [
+          3.999999910593033,
+          0.9999999776482582,
+          15.000000596046448,
+          5.999999865889549
+        ],
+        "class": "df",
+        "goalkeeper": false,
+        "has_ball": false,
+        "interception": 0,
+        "position": [
+          2,
+          4
+        ],
+        "red_cards": 0,
+        "strong_flank_nation": false,
+        "team": 0,
+        "team_turn": false,
+        "tier": 0,
+        "universal_nation": false
+      },
+      "energy": 93.0,
+      "weather": "normal",
+      "observed": [
+        4.0,
+        1.0,
+        15.0,
+        6.0
+      ]
+    },
+    {
+      "model": {
+        "base": [
+          3.999999910593033,
+          9.000000357627869,
+          11.9999997317791,
+          0.9999999776482582
+        ],
+        "class": "df",
+        "goalkeeper": false,
+        "has_ball": false,
+        "interception": 0,
+        "position": [
+          2,
+          5
+        ],
+        "red_cards": 0,
+        "strong_flank_nation": false,
+        "team": 0,
+        "team_turn": false,
+        "tier": 0,
+        "universal_nation": false
+      },
+      "energy": 64.0,
+      "weather": "normal",
+      "observed": [
+        4.0,
+        9.0,
+        12.0,
+        1.0
+      ]
+    },
+    {
+      "model": {
+        "base": [
+          10.000000149011612,
+          12.999999523162842,
+          1.9999999552965164,
+          0.9999999776482582
+        ],
+        "class": "mf",
+        "goalkeeper": false,
+        "has_ball": false,
+        "interception": 0,
+        "position": [
+          5,
+          2
+        ],
+        "red_cards": 0,
+        "strong_flank_nation": false,
+        "team": 0,
+        "team_turn": false,
+        "tier": 0,
+        "universal_nation": false
+      },
+      "energy": 83.0,
+      "weather": "normal",
+      "observed": [
+        10.0,
+        13.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "model": {
+        "base": [
+          1.9999999552965164,
+          14.000000059604645,
+          5.000000074505806,
+          5.000000074505806
+        ],
+        "class": "mf",
+        "goalkeeper": false,
+        "has_ball": false,
+        "interception": 0,
+        "position": [
+          5,
+          4
+        ],
+        "red_cards": 0,
+        "strong_flank_nation": false,
+        "team": 0,
+        "team_turn": false,
+        "tier": 0,
+        "universal_nation": false
+      },
+      "energy": 100.0,
+      "weather": "normal",
+      "observed": [
+        2.0,
+        14.0,
+        5.0,
+        5.0
+      ]
+    },
+    {
+      "model": {
+        "base": [
+          0.9999999776482582,
+          10.999999940395355,
+          5.000000074505806,
+          9.000000357627869
+        ],
+        "class": "mf",
+        "goalkeeper": false,
+        "has_ball": false,
+        "interception": 0,
+        "position": [
+          6,
+          3
+        ],
+        "red_cards": 0,
+        "strong_flank_nation": false,
+        "team": 0,
+        "team_turn": false,
+        "tier": 0,
+        "universal_nation": false
+      },
+      "energy": 100.0,
+      "weather": "normal",
+      "observed": [
+        1.0,
+        11.0,
+        5.0,
+        9.0
+      ]
+    },
+    {
+      "model": {
+        "base": [
+          10.999999940395355,
+          5.999999865889549,
+          5.000000074505806,
+          3.999999910593033
+        ],
+        "class": "fw",
+        "goalkeeper": false,
+        "has_ball": false,
+        "interception": 0,
+        "position": [
+          8,
+          2
+        ],
+        "red_cards": 0,
+        "strong_flank_nation": false,
+        "team": 0,
+        "team_turn": false,
+        "tier": 0,
+        "universal_nation": false
+      },
+      "energy": 95.0,
+      "weather": "normal",
+      "observed": [
+        11.0,
+        6.0,
+        5.0,
+        4.0
+      ]
+    },
+    {
+      "model": {
+        "base": [
+          12.999999523162842,
+          3.999999910593033,
+          2.999999932944774,
+          5.999999865889549
+        ],
+        "class": "fw",
+        "goalkeeper": false,
+        "has_ball": false,
+        "interception": 0,
+        "position": [
+          8,
+          4
+        ],
+        "red_cards": 0,
+        "strong_flank_nation": false,
+        "team": 0,
+        "team_turn": false,
+        "tier": 0,
+        "universal_nation": false
+      },
+      "energy": 82.0,
+      "weather": "normal",
+      "observed": [
+        13.0,
+        4.0,
+        3.0,
+        6.0
+      ]
+    },
+    {
+      "model": {
+        "base": [
+          0.9999999776482582,
+          3.999999910593033,
+          14.000000059604645,
+          3.999999910593033
+        ],
+        "class": "df",
+        "goalkeeper": false,
+        "has_ball": false,
+        "interception": 0,
+        "position": [
+          10,
+          3
+        ],
+        "red_cards": 0,
+        "strong_flank_nation": false,
+        "team": 1,
+        "team_turn": true,
+        "tier": 0,
+        "universal_nation": false
+      },
+      "energy": 100.0,
+      "weather": "normal",
+      "observed": [
+        1.0,
+        4.0,
+        14.0,
+        4.0
+      ]
+    },
+    {
+      "model": {
+        "base": [
+          0.9999999776482582,
+          3.999999910593033,
+          14.000000059604645,
+          3.999999910593033
+        ],
+        "class": "df",
+        "goalkeeper": false,
+        "has_ball": false,
+        "interception": 0,
+        "position": [
+          9,
+          5
+        ],
+        "red_cards": 0,
+        "strong_flank_nation": false,
+        "team": 1,
+        "team_turn": true,
+        "tier": 0,
+        "universal_nation": false
+      },
+      "energy": 100.0,
+      "weather": "normal",
+      "observed": [
+        1.0,
+        4.0,
+        14.0,
+        4.0
+      ]
+    },
+    {
+      "model": {
+        "base": [
+          0.9999999776482582,
+          3.999999910593033,
+          15.999999642372131,
+          5.000000074505806
+        ],
+        "class": "df",
+        "goalkeeper": false,
+        "has_ball": false,
+        "interception": 0,
+        "position": [
+          9,
+          4
+        ],
+        "red_cards": 0,
+        "strong_flank_nation": false,
+        "team": 1,
+        "team_turn": true,
+        "tier": 1,
+        "universal_nation": false
+      },
+      "energy": 90.0,
+      "weather": "normal",
+      "observed": [
+        1.0,
+        4.0,
+        16.0,
+        5.0
+      ]
+    },
+    {
+      "model": {
+        "base": [
+          0.9999999776482582,
+          3.999999910593033,
+          15.999999642372131,
+          5.000000074505806
+        ],
+        "class": "df",
+        "goalkeeper": false,
+        "has_ball": false,
+        "interception": 0,
+        "position": [
+          9,
+          3
+        ],
+        "red_cards": 0,
+        "strong_flank_nation": false,
+        "team": 1,
+        "team_turn": true,
+        "tier": 0,
+        "universal_nation": false
+      },
+      "energy": 100.0,
+      "weather": "normal",
+      "observed": [
+        1.0,
+        4.0,
+        16.0,
+        5.0
+      ]
+    },
+    {
+      "model": {
+        "base": [
+          0.9999999776482582,
+          3.999999910593033,
+          15.999999642372131,
+          5.000000074505806
+        ],
+        "class": "df",
+        "goalkeeper": false,
+        "has_ball": false,
+        "interception": 0,
+        "position": [
+          9,
+          2
+        ],
+        "red_cards": 0,
+        "strong_flank_nation": false,
+        "team": 1,
+        "team_turn": true,
+        "tier": 0,
+        "universal_nation": false
+      },
+      "energy": 100.0,
+      "weather": "normal",
+      "observed": [
+        1.0,
+        4.0,
+        16.0,
+        5.0
+      ]
+    },
+    {
+      "model": {
+        "base": [
+          0.9999999776482582,
+          3.999999910593033,
+          14.000000059604645,
+          3.999999910593033
+        ],
+        "class": "df",
+        "goalkeeper": false,
+        "has_ball": false,
+        "interception": 0,
+        "position": [
+          9,
+          1
+        ],
+        "red_cards": 0,
+        "strong_flank_nation": false,
+        "team": 1,
+        "team_turn": true,
+        "tier": 0,
+        "universal_nation": false
+      },
+      "energy": 94.0,
+      "weather": "normal",
+      "observed": [
+        1.0,
+        4.0,
+        14.0,
+        4.0
+      ]
+    },
+    {
+      "model": {
+        "base": [
+          0.9999999776482582,
+          11.9999997317791,
+          3.999999910593033,
+          5.999999865889549
+        ],
+        "class": "mf",
+        "goalkeeper": false,
+        "has_ball": true,
+        "interception": 0,
+        "position": [
+          6,
+          4
+        ],
+        "red_cards": 0,
+        "strong_flank_nation": false,
+        "team": 1,
+        "team_turn": true,
+        "tier": 0,
+        "universal_nation": false
+      },
+      "energy": 85.0,
+      "weather": "normal",
+      "observed": [
+        1.0,
+        12.0,
+        4.0,
+        6.0
+      ]
+    },
+    {
+      "model": {
+        "base": [
+          0.9999999776482582,
+          7.999999821186066,
+          7.000000029802322,
+          7.000000029802322
+        ],
+        "class": "mf",
+        "goalkeeper": false,
+        "has_ball": false,
+        "interception": 0,
+        "position": [
+          6,
+          2
+        ],
+        "red_cards": 0,
+        "strong_flank_nation": false,
+        "team": 1,
+        "team_turn": true,
+        "tier": 0,
+        "universal_nation": false
+      },
+      "energy": 99.0,
+      "weather": "normal",
+      "observed": [
+        1.0,
+        8.0,
+        7.0,
+        7.0
+      ]
+    },
+    {
+      "model": {
+        "base": [
+          15.000000596046448,
+          0.9999999776482582,
+          0.9999999776482582,
+          5.999999865889549
+        ],
+        "class": "fw",
+        "goalkeeper": false,
+        "has_ball": false,
+        "interception": 0,
+        "position": [
+          3,
+          3
+        ],
+        "red_cards": 0,
+        "strong_flank_nation": false,
+        "team": 1,
+        "team_turn": true,
+        "tier": 1,
+        "universal_nation": false
+      },
+      "energy": 87.0,
+      "weather": "normal",
+      "observed": [
+        15.0,
+        1.0,
+        1.0,
+        6.0
+      ]
+    },
+    {
+      "model": {
+        "base": [
+          0.9999999776482582,
+          12.999999523162842,
+          5.000000074505806,
+          7.000000029802322
+        ],
+        "class": "mf",
+        "goalkeeper": false,
+        "has_ball": false,
+        "interception": 0,
+        "position": [
+          3,
+          1
+        ],
+        "red_cards": 0,
+        "strong_flank_nation": false,
+        "team": 1,
+        "team_turn": true,
+        "tier": 0,
+        "universal_nation": false
+      },
+      "energy": 61.0,
+      "weather": "normal",
+      "observed": [
+        1.0,
+        13.0,
+        5.0,
+        7.0
+      ]
+    }
+  ]
+}

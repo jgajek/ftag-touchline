@@ -1,0 +1,53 @@
+{
+  "control": {
+    "effect": {
+      "a0": "cont",
+      "v0": 20.0
+    },
+    "effect_plus": {
+      "a0": "cont",
+      "v0": 35.0,
+      "skill": 1.0
+    }
+  },
+  "pressing": {
+    "effect": {
+      "a0": "cont",
+      "v0": -15.0,
+      "a1": "prec",
+      "v1": -15.0,
+      "a2": "pass",
+      "v2": -15.0,
+      "damp_skill": 1.0
+    },
+    "effect_plus": {
+      "a0": "cont",
+      "v0": -30.0,
+      "a1": "prec",
+      "v1": -30.0,
+      "a2": "pass",
+      "v2": -30.0,
+      "damp_skill": 2.0
+    }
+  },
+  "energy": {
+    "action_control": {
+      "title": "action_control",
+      "d0": 8.0,
+      "d1": 0.0,
+      "d2": 0.0
+    },
+    "action_pressing": {
+      "title": "action_pressing",
+      "d0": 9.0,
+      "d1": 0.0,
+      "d2": 0.0
+    },
+    "action_swap": {
+      "title": "action_swap",
+      "d0": 3.0,
+      "d1": 0.0,
+      "d2": 0.0
+    }
+  }
+}

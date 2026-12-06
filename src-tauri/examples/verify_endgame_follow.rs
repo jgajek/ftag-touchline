@@ -1,0 +1,83 @@
+//! Replay a declared endgame intervention, then actual Follow advice to full time.
+use ftag_editor::{simulation::{self,State,Rules,FirstDecision,Event},simulation_adversarial::Strategy,
+    simulation_metrics,match_policy};
+use std::io::{self,Read};
+fn fingerprint(s:&State)->Vec<u8> {
+    let caches:Vec<_>=s.contact_context.players.iter().map(|(id,p)|(id,&p.ability_state,p.pressing_cache_known)).collect();
+    serde_json::to_vec(&(s,caches)).unwrap()
+}
+fn effects(events:&[Event])->Vec<u8> {
+    let private:Vec<_>=events.iter().map(|e|(&e.step.native_logic,e.step.saved_shots)).collect();
+    serde_json::to_vec(&(events,private)).unwrap()
+}
+fn main()->Result<(),String> {
+    let mut text=String::new();io::stdin().read_to_string(&mut text).map_err(|e|e.to_string())?;
+    let v:serde_json::Value=serde_json::from_str(&text).map_err(|e|e.to_string())?;
+    let initial:State=serde_json::from_value(v["state"].clone()).map_err(|e|e.to_string())?;
+    let strategy:Strategy=serde_json::from_value(v["strategy"].clone()).map_err(|e|e.to_string())?;
+    let choice:FirstDecision=serde_json::from_value(v["choice"].clone()).map_err(|e|e.to_string())?;
+    let initial=ftag_editor::preparation_advice::human_perspective(&initial)?;
+    let prepared=ftag_editor::simulation_search::deploy(&initial,&strategy)?;
+    let mut rules=Rules::default();strategy.configure_rules(&mut rules);
+    let h=prepared.sides.iter().position(|s|*s==0).unwrap();
+    let club=|side:usize,key:&str|->Result<String,String>{prepared.contact_context.restarts[side].roster.as_ref()
+        .and_then(|r|r.team_fields.iter().find(|(k,_)|k==key)).and_then(|(_,v)|if let ftag_editor::roster::Value::Text(s)=v {Some(s.clone())}else{None}).ok_or_else(||format!("Missing club {key}"))};
+    let clubs=match_policy::Clubs{human:club(h,"name")?,opponent:club(1-h,"name")?,human_country:Some(club(h,"country")?),opponent_country:Some(club(1-h,"country")?)};
+    let policy=match_policy::Policy{label:strategy.label.clone(),policy:strategy.policy.clone(),objectives:strategy.objectives,management:strategy.management};
+    let mut root=prepared.clone();let mut prefix_xp=[0.;2];let mut prefix_operations=0;
+    loop {
+        let clock=root.contact_context.turn_state.as_ref().ok_or("Missing clock")?;
+        if clock.terminated {
+            if clock.period==1 {root=simulation::start_second_half(&root,&rules)?;}else{return Err("No active endgame root".into());}
+        }
+        let c=&root.contact_context;let clock=c.turn_state.as_ref().unwrap();
+        let active=c.restarts.iter().find_map(|r|r.phase.as_ref()).map_or_else(||c.active_team(),|p|p.active_team);
+        if root.sides[active as usize]==0 && c.game.duration+clock.duration_base>=80. {break;}
+        let one=simulation::run(&root,&Rules{max_decisions:1,..rules.clone()})?;
+        if one.failure.is_some() || one.events.is_empty() {return Err("Original prefix failed".into());}
+        for i in 0..2 {prefix_xp[i]+=one.metrics[i].positional_xp;}
+        prefix_operations+=one.events.len();if prefix_operations>=rules.max_decisions {return Err("Prefix exceeded limit".into());}
+        root=one.state;
+    }
+    let before=fingerprint(&root);let reference=simulation::run_with_first_decision(&root,&rules,&choice)?;
+    if !reference.complete || reference.failure.is_some() {return Err("Declared intervention did not complete".into());}
+    let mut state=root.clone();let mut first=Some(choice.clone());let mut events=vec![];let mut xp=[0.;2];let mut rows=vec![];
+    let mut continuation_forecasts=0;
+    for _ in 0..rules.max_decisions {
+        let clock=state.contact_context.turn_state.as_ref().unwrap();let finishing=clock.terminated;
+        let c=&state.contact_context;
+        let active=c.restarts.iter().find_map(|r|r.phase.as_ref()).map_or_else(||c.active_team(),|p|p.active_team);
+        let human=state.sides[active as usize]==0 && !finishing;
+        let one_rules=Rules{max_decisions:if finishing {rules.max_decisions}else{1},..rules.clone()};
+        let mut out=if let Some(choice)=first.take() {
+            simulation::run_with_first_decision(&state,&one_rules,&choice)?
+        }else if human {
+            let ai=state.native_ai_snapshot.as_ref().ok_or("Missing native AI")?;
+            let advice=match_policy::evaluate(&state.scene,&state.draw_snapshot,c,&policy,&clubs,ai,state.zero_time_passes<2)?;
+            let step=advice.lines.first().and_then(|l|l.steps.first()).ok_or("No Follow decision")?;
+            let replay=simulation::run_with_first_decision(&state,&one_rules,&FirstDecision::from_step(step)?)?;
+            let direct=simulation::run(&state,&one_rules)?;
+            if fingerprint(&replay.state)!=fingerprint(&direct.state) || effects(&replay.events)!=effects(&direct.events)
+                || serde_json::to_vec(&replay.metrics).unwrap()!=serde_json::to_vec(&direct.metrics).unwrap()
+                || advice.replays!=direct.replays {return Err("Post-intervention Follow differs".into());}
+            rows.push(serde_json::json!({"minute":c.game.duration+c.turn_state.as_ref().unwrap().duration_base,"choice":FirstDecision::from_step(step)?,"private_replay_exact":true}));
+            direct
+        }else{simulation::run(&state,&one_rules)?};
+        for i in 0..2 {xp[i]+=out.metrics[i].positional_xp;}
+        continuation_forecasts+=out.replays;events.append(&mut out.events);
+        let done=out.complete || out.failure.is_some() || finishing;state=out.state;
+        if done {break;}
+    }
+    let mut tail_metrics=simulation_metrics::between(&root,&state)?;
+    let mut whole=simulation_metrics::between(&prepared,&state)?;
+    for i in 0..2 {tail_metrics[i].positional_xp=xp[i];whole[i].positional_xp=prefix_xp[i]+xp[i];}
+    if fingerprint(&state)!=fingerprint(&reference.state) || effects(&events)!=effects(&reference.events)
+        || serde_json::to_vec(&tail_metrics).unwrap()!=serde_json::to_vec(&reference.metrics).unwrap()
+        || continuation_forecasts!=reference.replays || fingerprint(&root)!=before {return Err("Endgame Follow tail differs from the frozen intervention".into());}
+    println!("{}",serde_json::json!({"state":state,"events":events,"metrics":tail_metrics,"whole_metrics":whole,
+        "score":reference.score,"cup_result":reference.cup_result,"choice":choice,"prefix_operations":prefix_operations,
+        "continuation_forecasts":continuation_forecasts,"follow_decisions":rows.len(),"rows":rows,
+        "root_choice_selected_externally":true,"root_advice_not_integrated":true,
+        "full_state_rng_private_caches_events_metrics_exact":true,"original_root_unchanged":true}));
+    Ok(())
+}

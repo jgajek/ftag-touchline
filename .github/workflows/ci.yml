@@ -1,0 +1,30 @@
+name: Checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check release versions
+        shell: pwsh
+        run: |
+          ./scripts/check-version.ps1
+          New-Item -ItemType Directory -Path test-output -Force | Out-Null
+      - name: Rust library tests
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml --lib
+      - name: Advisor and allocation tests
+        shell: pwsh
+        run: |
+          foreach ($test in @('allocation', 'allocation-profiles', 'club-advisor-engine', 'facility-advisor')) {
+            node "tests/$test.cjs"
+            if ($LASTEXITCODE -ne 0) { throw "$test failed" }
+          }

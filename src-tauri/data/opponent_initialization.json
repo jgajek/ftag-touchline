@@ -1,0 +1,9 @@
+{
+  "source": "campaign/def/npc.progress and simulation.setup_opponent callbacks",
+  "source_sha256": {
+    "ability-def.json": "90322d26b60a3b138ad280a0b7d6cf782979ebe5e1b4794efe240417d6b96d2f",
+    "script_def_campaign_simulation.script": "b523979db00826fb05ca0dc41f282c70fca15dd4a54e2b6e380839734e451e32",
+    "script_def_init_footballer.script": "02cfe3e7bfe45c62f53cbae7e25441dcb8fe8a01f6d52faf1775fd9c64582e71"
+  },
+  "energy_minimum": 80.0
+}

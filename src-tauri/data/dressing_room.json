@@ -1,0 +1,285 @@
+{
+  "source": "Installed coach/club definitions and init_team.apply_ai_motivation",
+  "source_sha256": {
+    "script_campaign_def_coach.table": "3eabaed61974663bc690ac5e2fc6c1ba5ca46a5c1ed55bef31701bba03309cba",
+    "script_campaign_def_club.table": "092bac7003723dd5e52007ba4bd74d78ca0b64d5da325027c811d5f2c4b1c904",
+    "script_campaign_config.table": "f0e6e12d1de7104509dcbc89c5a4d990b798b181afc71a18428f636401fe8a84",
+    "script_def_init_team.script": "5b46a10c6e7e91cea03bea9389761b328be25698d981f089462dbf985fc358e0",
+    "script_ui_root_views_match_motivating.script": "d45745119f71885dcb9899e37bf32e6bb192c60dcd2f33b1b07a44a057fe7c06",
+    "script_tactic_def_field_action.script": "0d92f737dedbb32aa610f0527c9295e28190ebb4cedd81c97722ce3750f7cc37"
+  },
+  "league": {
+    "range_param": 0.30000001192092896,
+    "score_diff": 3.0,
+    "last_match": 2.0,
+    "range0": {
+      "half2": 0.05000000074505806,
+      "score_base": 0.10000000149011612,
+      "score_half2": 0.20000000298023224
+    },
+    "range1": {
+      "half2": 0.10000000149011612,
+      "score_base": 0.30000001192092896,
+      "score_half2": 0.5
+    },
+    "range2": {
+      "half2": 0.10000000149011612,
+      "score_base": 0.5,
+      "score_half2": 0.6000000238418579,
+      "score_important": 0.5
+    }
+  },
+  "cups": {
+    "domestic": {
+      "qual": {
+        "base": 0.0,
+        "match2": 0.20000000298023224,
+        "half2": 0.10000000149011612
+      },
+      "32": {
+        "base": 0.05000000074505806,
+        "match2": 0.20000000298023224,
+        "half2": 0.10000000149011612
+      },
+      "16": {
+        "base": 0.10000000149011612,
+        "match2": 0.20000000298023224,
+        "half2": 0.10000000149011612
+      },
+      "8": {
+        "base": 0.15000000596046448,
+        "match2": 0.20000000298023224,
+        "half2": 0.10000000149011612
+      },
+      "4": {
+        "base": 0.20000000298023224,
+        "match2": 0.20000000298023224,
+        "half2": 0.10000000149011612,
+        "important2": 0.10000000149011612
+      },
+      "2": {
+        "base": 0.25,
+        "match2": 0.20000000298023224,
+        "half2": 0.10000000149011612,
+        "important2": 0.20000000298023224
+      },
+      "final": {
+        "base": 0.5,
+        "match2": 0.0,
+        "half2": 0.10000000149011612,
+        "important": 0.5
+      }
+    },
+    "continental": {
+      "qual": {
+        "base": 0.0,
+        "match2": 0.30000001192092896,
+        "half2": 0.10000000149011612
+      },
+      "qual2": {
+        "base": 0.10000000149011612,
+        "match2": 0.30000001192092896,
+        "half2": 0.10000000149011612
+      },
+      "qual3": {
+        "base": 0.20000000298023224,
+        "match2": 0.30000001192092896,
+        "half2": 0.10000000149011612
+      },
+      "group": {
+        "base": 0.30000001192092896,
+        "match2": 0.0,
+        "half2": 0.10000000149011612,
+        "match_left": 3.0,
+        "score_diff": 3.0
+      },
+      "group_last": {
+        "base": 0.5,
+        "match2": 0.0,
+        "half2": 0.10000000149011612
+      },
+      "qual_playoff": {
+        "base": 0.5,
+        "match2": 0.0,
+        "half2": 0.10000000149011612,
+        "important": 0.5
+      },
+      "32": {
+        "base": 0.20000000298023224,
+        "match2": 0.10000000149011612,
+        "half2": 0.10000000149011612
+      },
+      "16": {
+        "base": 0.25,
+        "match2": 0.10000000149011612,
+        "half2": 0.10000000149011612
+      },
+      "8": {
+        "base": 0.30000001192092896,
+        "match2": 0.10000000149011612,
+        "half2": 0.10000000149011612
+      },
+      "4": {
+        "base": 0.3499999940395355,
+        "match2": 0.10000000149011612,
+        "half2": 0.10000000149011612,
+        "important2": 0.10000000149011612
+      },
+      "2": {
+        "base": 0.4000000059604645,
+        "match2": 0.10000000149011612,
+        "half2": 0.10000000149011612,
+        "important2": 0.20000000298023224
+      },
+      "final": {
+        "base": 0.5,
+        "match2": 0.0,
+        "half2": 0.10000000149011612,
+        "important": 0.5
+      }
+    },
+    "world": {
+      "2": {
+        "base": 0.30000001192092896,
+        "match2": 0.0,
+        "half2": 0.20000000298023224,
+        "important": 0.20000000298023224
+      },
+      "final": {
+        "base": 0.5,
+        "match2": 0.0,
+        "half2": 0.10000000149011612,
+        "important": 0.5
+      }
+    }
+  },
+  "cost": {
+    "amateur": {
+      "default": 3.0,
+      "important": 5.0
+    },
+    "third": {
+      "default": 5.0,
+      "important": 8.0
+    },
+    "second": {
+      "default": 9.0,
+      "important": 14.0
+    },
+    "first": {
+      "default": 15.0,
+      "important": 23.0
+    },
+    "premier": {
+      "default": 30.0,
+      "important": 45.0
+    },
+    "prestige": {
+      "default": 11.0,
+      "important": 17.0
+    },
+    "national": {
+      "default": 33.0,
+      "important": 50.0
+    },
+    "third_cup": {
+      "default": 39.0,
+      "important": 59.0
+    },
+    "extra_cup": {
+      "default": 45.0,
+      "important": 68.0
+    },
+    "main_cup": {
+      "default": 54.0,
+      "important": 81.0
+    },
+    "world_club": {
+      "default": 60.0,
+      "important": 90.0
+    },
+    "euro": {
+      "default": 45.0,
+      "important": 68.0
+    },
+    "world": {
+      "default": 60.0,
+      "important": 90.0
+    },
+    "world_qual": {
+      "default": 20.0,
+      "important": 40.0
+    },
+    "world_final": {
+      "default": 50.0,
+      "important": 100.0
+    },
+    "cont_qual": {
+      "default": 20.0,
+      "important": 40.0
+    },
+    "cont_final": {
+      "default": 50.0,
+      "important": 100.0
+    }
+  },
+  "difficulty": {
+    "list": [
+      "yell",
+      "inspire",
+      "relax",
+      "important"
+    ],
+    "cost_easy": 0.5,
+    "cost_hard": 1.5
+  },
+  "effects": {
+    "yell": {
+      "upgrade": [
+        10.0,
+        7.0,
+        3.0
+      ]
+    },
+    "relax": {
+      "upgrade": [
+        2.0,
+        4.0,
+        6.0
+      ],
+      "potential": 1.0,
+      "potential_hard": 2.0
+    },
+    "important": {
+      "upgrade": [
+        1.0,
+        2.0,
+        3.0
+      ]
+    }
+  },
+  "config_defaults": {
+    "ai_motivation": 1.0,
+    "hotseat": 0.0
+  },
+  "inspire": {
+    "base": {
+      "effect": [
+        0.0,
+        1.0
+      ]
+    },
+    "upgrade1": {
+      "effect": [
+        0.30000001192092896,
+        1.0
+      ]
+    },
+    "upgrade2": {
+      "effect": [
+        0.699999988079071,
+        1.0
+      ]
+    }
+  }
+}

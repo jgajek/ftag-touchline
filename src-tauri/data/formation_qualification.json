@@ -1,0 +1,843 @@
+{
+  "normal_levels": [
+    1.0,
+    8.0,
+    16.0,
+    24.0,
+    32.0,
+    40.0,
+    49.0,
+    59.0,
+    70.0,
+    82.0,
+    93.0
+  ],
+  "hard_levels": [
+    1.0,
+    8.0,
+    16.0,
+    24.0,
+    32.0,
+    40.0,
+    49.0,
+    59.0,
+    70.0,
+    82.0,
+    93.0
+  ],
+  "top_club": [
+    {
+      "class": "gk",
+      "slot": "gk0",
+      "accuracy": null,
+      "skills": [
+        "skill_reaction",
+        "skill_strong_gk"
+      ]
+    },
+    {
+      "class": "gk",
+      "slot": "gk1",
+      "accuracy": null,
+      "skills": [
+        "skill_out_gk",
+        "skill_strong_gk"
+      ]
+    },
+    {
+      "class": "sw",
+      "slot": "sw0",
+      "accuracy": null,
+      "skills": []
+    },
+    {
+      "class": "cd",
+      "slot": "cd0",
+      "accuracy": null,
+      "skills": [
+        "skill_reaction"
+      ]
+    },
+    {
+      "class": "cd",
+      "slot": "cd1",
+      "accuracy": null,
+      "skills": [
+        "skill_reaction"
+      ]
+    },
+    {
+      "class": "cd",
+      "slot": "cd2",
+      "accuracy": null,
+      "skills": [
+        "skill_head_play"
+      ]
+    },
+    {
+      "class": "ld",
+      "slot": "ld0",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "ld",
+      "slot": "ld0",
+      "accuracy": null,
+      "skills": [
+        "skill_pass_forward"
+      ]
+    },
+    {
+      "class": "ld",
+      "slot": "ld0",
+      "accuracy": null,
+      "skills": [
+        "skill_far_pass"
+      ]
+    },
+    {
+      "class": "rd",
+      "slot": "rd0",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "rd",
+      "slot": "rd0",
+      "accuracy": null,
+      "skills": [
+        "skill_pass_forward"
+      ]
+    },
+    {
+      "class": "rd",
+      "slot": "rd0",
+      "accuracy": null,
+      "skills": [
+        "skill_far_pass"
+      ]
+    },
+    {
+      "class": "df",
+      "slot": "df0",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "df",
+      "slot": "df0",
+      "accuracy": null,
+      "skills": [
+        "skill_pass_forward"
+      ]
+    },
+    {
+      "class": "df",
+      "slot": "df0",
+      "accuracy": null,
+      "skills": [
+        "skill_far_pass"
+      ]
+    },
+    {
+      "class": "dm",
+      "slot": "dm0",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "dm",
+      "slot": "dm0",
+      "accuracy": null,
+      "skills": [
+        "skill_intercept"
+      ]
+    },
+    {
+      "class": "cm",
+      "slot": "cm0",
+      "accuracy": null,
+      "skills": [
+        "skill_far_pass"
+      ]
+    },
+    {
+      "class": "rm",
+      "slot": "mf0",
+      "accuracy": null,
+      "skills": []
+    },
+    {
+      "class": "lm",
+      "slot": "mf0",
+      "accuracy": null,
+      "skills": []
+    },
+    {
+      "class": "mf",
+      "slot": "mf0",
+      "accuracy": null,
+      "skills": []
+    },
+    {
+      "class": "am",
+      "slot": "am0",
+      "accuracy": 100.0,
+      "skills": []
+    },
+    {
+      "class": "am",
+      "slot": "am0",
+      "accuracy": null,
+      "skills": []
+    },
+    {
+      "class": "lf",
+      "slot": "lf0",
+      "accuracy": null,
+      "skills": [
+        "skill_cannon_kick"
+      ]
+    },
+    {
+      "class": "lf",
+      "slot": "lf0",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "rf",
+      "slot": "rf0",
+      "accuracy": null,
+      "skills": [
+        "skill_cannon_kick"
+      ]
+    },
+    {
+      "class": "rf",
+      "slot": "rf0",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "cf",
+      "slot": "cf0",
+      "accuracy": null,
+      "skills": [
+        "skill_head_play"
+      ]
+    },
+    {
+      "class": "fw",
+      "slot": "fw0",
+      "accuracy": null,
+      "skills": [
+        "skill_cannon_kick",
+        "skill_avoid_trick"
+      ]
+    },
+    {
+      "class": "fw",
+      "slot": "fw1",
+      "accuracy": 170.0,
+      "skills": []
+    },
+    {
+      "class": "cf",
+      "slot": "fw1",
+      "accuracy": 170.0,
+      "skills": []
+    },
+    {
+      "class": "fw",
+      "slot": "fw2",
+      "accuracy": null,
+      "skills": [
+        "skill_cannon_kick",
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "fw",
+      "slot": "fw2",
+      "accuracy": null,
+      "skills": [
+        "skill_avoid_trick",
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "fw",
+      "slot": "fw2",
+      "accuracy": null,
+      "skills": [
+        "skill_cannon_kick",
+        "skill_head_play"
+      ]
+    },
+    {
+      "class": "fw",
+      "slot": "fw2",
+      "accuracy": null,
+      "skills": [
+        "skill_avoid_trick",
+        "skill_head_play"
+      ]
+    }
+  ],
+  "top_club_universal": [
+    {
+      "class": "gk",
+      "slot": "gk0",
+      "accuracy": null,
+      "skills": [
+        "skill_reaction",
+        "skill_strong_gk"
+      ]
+    },
+    {
+      "class": "gk",
+      "slot": "gk1",
+      "accuracy": null,
+      "skills": [
+        "skill_out_gk",
+        "skill_strong_gk"
+      ]
+    },
+    {
+      "class": "cd",
+      "slot": "cd0",
+      "accuracy": null,
+      "skills": [
+        "skill_reaction"
+      ]
+    },
+    {
+      "class": "cd",
+      "slot": "cd0",
+      "accuracy": null,
+      "skills": [
+        "skill_head_play"
+      ]
+    },
+    {
+      "class": "ld",
+      "slot": "ld0",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "ld",
+      "slot": "ld0",
+      "accuracy": null,
+      "skills": [
+        "skill_pass_forward"
+      ]
+    },
+    {
+      "class": "ld",
+      "slot": "ld0",
+      "accuracy": null,
+      "skills": [
+        "skill_far_pass"
+      ]
+    },
+    {
+      "class": "rd",
+      "slot": "rd0",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "rd",
+      "slot": "rd0",
+      "accuracy": null,
+      "skills": [
+        "skill_pass_forward"
+      ]
+    },
+    {
+      "class": "rd",
+      "slot": "rd0",
+      "accuracy": null,
+      "skills": [
+        "skill_far_pass"
+      ]
+    },
+    {
+      "class": "df",
+      "slot": "df0",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "df",
+      "slot": "df1",
+      "accuracy": null,
+      "skills": [
+        "skill_pass_forward"
+      ]
+    },
+    {
+      "class": "df",
+      "slot": "df1",
+      "accuracy": null,
+      "skills": [
+        "skill_far_pass"
+      ]
+    },
+    {
+      "class": "df",
+      "slot": "df2",
+      "accuracy": null,
+      "skills": [
+        "skill_reaction"
+      ]
+    },
+    {
+      "class": "df",
+      "slot": "df3",
+      "accuracy": null,
+      "skills": [
+        "skill_head_play"
+      ]
+    },
+    {
+      "class": "dm",
+      "slot": "dm0",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "dm",
+      "slot": "dm0",
+      "accuracy": null,
+      "skills": [
+        "skill_intercept"
+      ]
+    },
+    {
+      "class": "cm",
+      "slot": "cm0",
+      "accuracy": null,
+      "skills": [
+        "skill_far_pass"
+      ]
+    },
+    {
+      "class": "rm",
+      "slot": "rm0",
+      "accuracy": null,
+      "skills": []
+    },
+    {
+      "class": "lm",
+      "slot": "lm0",
+      "accuracy": null,
+      "skills": []
+    },
+    {
+      "class": "mf",
+      "slot": "mf0",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "mf",
+      "slot": "mf1",
+      "accuracy": null,
+      "skills": [
+        "skill_far_pass"
+      ]
+    },
+    {
+      "class": "mf",
+      "slot": "mf2",
+      "accuracy": null,
+      "skills": []
+    },
+    {
+      "class": "am",
+      "slot": "am0",
+      "accuracy": null,
+      "skills": []
+    },
+    {
+      "class": "lf",
+      "slot": "lf0",
+      "accuracy": null,
+      "skills": [
+        "skill_cannon_kick"
+      ]
+    },
+    {
+      "class": "lf",
+      "slot": "lf0",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "rf",
+      "slot": "rf0",
+      "accuracy": null,
+      "skills": [
+        "skill_cannon_kick"
+      ]
+    },
+    {
+      "class": "rf",
+      "slot": "rf0",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "cf",
+      "slot": "cf0",
+      "accuracy": null,
+      "skills": [
+        "skill_head_play"
+      ]
+    },
+    {
+      "class": "fw",
+      "slot": "fw0",
+      "accuracy": null,
+      "skills": [
+        "skill_cannon_kick",
+        "skill_avoid_trick"
+      ]
+    },
+    {
+      "class": "fw",
+      "slot": "fw1",
+      "accuracy": 170.0,
+      "skills": []
+    },
+    {
+      "class": "fw",
+      "slot": "fw2",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "cf",
+      "slot": "fw1",
+      "accuracy": 170.0,
+      "skills": []
+    }
+  ],
+  "top_club_intercept": [
+    {
+      "class": "gk",
+      "slot": "gk0",
+      "accuracy": null,
+      "skills": [
+        "skill_reaction",
+        "skill_strong_gk"
+      ]
+    },
+    {
+      "class": "gk",
+      "slot": "gk1",
+      "accuracy": null,
+      "skills": [
+        "skill_out_gk",
+        "skill_strong_gk"
+      ]
+    },
+    {
+      "class": "sw",
+      "slot": "sw0",
+      "accuracy": null,
+      "skills": []
+    },
+    {
+      "class": "cd",
+      "slot": "cd0",
+      "accuracy": null,
+      "skills": [
+        "skill_reaction"
+      ]
+    },
+    {
+      "class": "cd",
+      "slot": "cd1",
+      "accuracy": null,
+      "skills": [
+        "skill_reaction"
+      ]
+    },
+    {
+      "class": "cd",
+      "slot": "cd2",
+      "accuracy": null,
+      "skills": [
+        "skill_head_play"
+      ]
+    },
+    {
+      "class": "ld",
+      "slot": "ld0",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "ld",
+      "slot": "ld0",
+      "accuracy": null,
+      "skills": [
+        "skill_pass_forward"
+      ]
+    },
+    {
+      "class": "ld",
+      "slot": "ld0",
+      "accuracy": null,
+      "skills": [
+        "skill_far_pass"
+      ]
+    },
+    {
+      "class": "rd",
+      "slot": "rd0",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "rd",
+      "slot": "rd0",
+      "accuracy": null,
+      "skills": [
+        "skill_pass_forward"
+      ]
+    },
+    {
+      "class": "rd",
+      "slot": "rd0",
+      "accuracy": null,
+      "skills": [
+        "skill_far_pass"
+      ]
+    },
+    {
+      "class": "df",
+      "slot": "df0",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up",
+        "skill_intercept"
+      ]
+    },
+    {
+      "class": "df",
+      "slot": "df0",
+      "accuracy": null,
+      "skills": [
+        "skill_pass_forward",
+        "skill_intercept"
+      ]
+    },
+    {
+      "class": "df",
+      "slot": "df0",
+      "accuracy": null,
+      "skills": [
+        "skill_far_pass",
+        "skill_intercept"
+      ]
+    },
+    {
+      "class": "dm",
+      "slot": "dm0",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "dm",
+      "slot": "dm0",
+      "accuracy": null,
+      "skills": [
+        "skill_intercept"
+      ]
+    },
+    {
+      "class": "cm",
+      "slot": "cm0",
+      "accuracy": null,
+      "skills": [
+        "skill_far_pass"
+      ]
+    },
+    {
+      "class": "rm",
+      "slot": "mf0",
+      "accuracy": null,
+      "skills": []
+    },
+    {
+      "class": "lm",
+      "slot": "mf0",
+      "accuracy": null,
+      "skills": []
+    },
+    {
+      "class": "mf",
+      "slot": "mf0",
+      "accuracy": null,
+      "skills": []
+    },
+    {
+      "class": "mf",
+      "slot": "mf0",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up",
+        "skill_intercept"
+      ]
+    },
+    {
+      "class": "mf",
+      "slot": "mf0",
+      "accuracy": null,
+      "skills": [
+        "skill_far_pass",
+        "skill_intercept"
+      ]
+    },
+    {
+      "class": "mf",
+      "slot": "mf2",
+      "accuracy": null,
+      "skills": [
+        "skill_pass_forward",
+        "skill_intercept"
+      ]
+    },
+    {
+      "class": "am",
+      "slot": "am0",
+      "accuracy": null,
+      "skills": []
+    },
+    {
+      "class": "lf",
+      "slot": "lf0",
+      "accuracy": null,
+      "skills": [
+        "skill_cannon_kick"
+      ]
+    },
+    {
+      "class": "lf",
+      "slot": "lf0",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "rf",
+      "slot": "rf0",
+      "accuracy": null,
+      "skills": [
+        "skill_cannon_kick"
+      ]
+    },
+    {
+      "class": "rf",
+      "slot": "rf0",
+      "accuracy": null,
+      "skills": [
+        "skill_roll_up"
+      ]
+    },
+    {
+      "class": "cf",
+      "slot": "cf0",
+      "accuracy": null,
+      "skills": [
+        "skill_head_play"
+      ]
+    },
+    {
+      "class": "fw",
+      "slot": "fw0",
+      "accuracy": null,
+      "skills": [
+        "skill_cannon_kick",
+        "skill_avoid_trick"
+      ]
+    },
+    {
+      "class": "fw",
+      "slot": "fw1",
+      "accuracy": 170.0,
+      "skills": []
+    },
+    {
+      "class": "cf",
+      "slot": "fw1",
+      "accuracy": 170.0,
+      "skills": []
+    },
+    {
+      "class": "fw",
+      "slot": "fw0",
+      "accuracy": null,
+      "skills": [
+        "skill_cannon_kick",
+        "skill_intercept"
+      ]
+    },
+    {
+      "class": "fw",
+      "slot": "fw1",
+      "accuracy": 170.0,
+      "skills": []
+    },
+    {
+      "class": "fw",
+      "slot": "fw2",
+      "accuracy": null,
+      "skills": [
+        "skill_avoid_trick",
+        "skill_intercept"
+      ]
+    }
+  ]
+}

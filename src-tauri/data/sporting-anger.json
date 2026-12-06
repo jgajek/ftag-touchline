@@ -1,0 +1,30 @@
+{
+  "luck": {
+    "rate": 70.0,
+    "rate_home": 100.0,
+    "rate_away": 50.0,
+    "param_bonus": 0.30000001192092896,
+    "weak_bonus": 35.0,
+    "skill": 2.0
+  },
+  "weak_energy": 50.0,
+  "forward_duration": 7.0,
+  "basic_forward_duration": 7.0,
+  "final_stages": {
+    "amateur": false,
+    "third": false,
+    "second": false,
+    "first": false,
+    "premier": false,
+    "prestige": false,
+    "national": false,
+    "main_cup": false,
+    "extra_cup": false,
+    "world_club": false,
+    "world_qual": false,
+    "world_final": true,
+    "cont_qual": false,
+    "cont_final": true,
+    "third_cup": false
+  }
+}

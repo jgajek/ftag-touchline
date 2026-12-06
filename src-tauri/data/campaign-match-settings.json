@@ -1,0 +1,14 @@
+{
+  "source": "script/campaign/config.table",
+  "sha256": "f0e6e12d1de7104509dcbc89c5a4d990b798b181afc71a18428f636401fe8a84",
+  "config_version": 19.0,
+  "defaults": {
+    "low_random": 0.0,
+    "action_duration": 120.0,
+    "difficult_start": 0.0,
+    "easy_start": 0.0,
+    "even_rng": 1.0,
+    "giftedness": 2.0,
+    "limited_formation": 0.0
+  }
+}

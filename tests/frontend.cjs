@@ -1,0 +1,61 @@
+const {readFileSync}=require('node:fs');
+const vm=require('node:vm');const assert=require('node:assert/strict');
+const source=readFileSync('src/app.js','utf8').split("\n$$('#nav button').forEach")[0];
+const sandbox={Intl,structuredClone,innerHeight:720,localStorage:{data:new Map(),getItem(k){return this.data.get(k)||null;},setItem(k,v){this.data.set(k,v);}},FTAGRules:require('../src/rules.js')};vm.createContext(sandbox);
+vm.runInContext(readFileSync('src/allocation-profiles.js','utf8'),sandbox);
+vm.runInContext(readFileSync('src/allocation-ui.js','utf8'),sandbox);
+vm.runInContext(readFileSync('src/club-ui.js','utf8'),sandbox);
+vm.runInContext(readFileSync('src/player-details.js','utf8'),sandbox);
+vm.runInContext(readFileSync('src/manager-data.js','utf8'),sandbox);
+vm.runInContext(readFileSync('src/manager-ui.js','utf8'),sandbox);
+vm.runInContext(readFileSync('src/roster-ui.js','utf8'),sandbox);
+vm.runInContext(readFileSync('src/league-sources.js','utf8'),sandbox);
+vm.runInContext(readFileSync('src/league-ui.js','utf8'),sandbox);
+vm.runInContext(source+'\nglobalThis.api={state,skills,human,edits,reviewRows,paginate,pageSize,squadRows,applyDevelopment,manager,managerDiff,managerReviewRows,managerXp,leagueDiff,leagueReviewRows,applySquadAllocations};',sandbox);
+const a=sandbox.api;
+a.state.save={country:'poland',resources:{money:1,glory:2,fans:3},players:Array.from({length:31},(_,id)=>({id,name:id===0?'<test player>':'Player '+id,age:20,level:1,giftedness:0,class:1,energy:100,experience:0,attributes:[1,2,3,4],skills:[{id:'skill_far_pass',level:0,progress:[9,10]}],development:{experience_tier:0,talent_tier:0,specialization_matches:0}}))};
+a.state.original=structuredClone(a.state.save);
+assert.equal(a.pageSize('squad'),7);assert.equal(a.pageSize('development'),3);
+let ids=[];for(let i=0;i<5;i++){a.state.pages.squad=i;ids.push(...a.paginate(a.state.save.players,'squad').map(p=>p.id));}
+assert.deepEqual(ids,Array.from({length:31},(_,id)=>id));
+a.state.pages.squad=99;a.paginate(a.state.save.players,'squad');assert.equal(a.state.pages.squad,4);
+a.state.pages.squad=0;assert.ok(a.squadRows().includes('&lt;test player&gt;'));assert.ok(!a.squadRows().includes('<test player>'));
+assert.equal(a.human('skill_avoid_trick'),'Rainbow Feint');assert.equal(a.human('skill_pass_forward'),'Layoff Pass');assert.equal(a.human('skill_corner_maple'),'Olympic Kick');assert.ok(a.skills.includes('skill_reaction'));
+assert.equal(a.edits().players.length,0);
+a.state.save.players[0].skills[0].id='skill_cannon_kick';assert.ok(a.reviewRows()[0].to.includes('Cannon Shot'));assert.ok(a.reviewRows()[0].from.includes('Long Pass'));
+assert.throws(()=>a.applyDevelopment(a.state.save.players[0],{experience_tier:2,talent_tier:2,specialization_matches:10}));a.applyDevelopment(a.state.save.players[0],{specialization_matches:10});assert.deepEqual(Array.from(a.state.save.players[0].skills[0].progress),[9,10]);assert.equal(a.state.save.players[0].development.specialization_matches,10);assert.equal(a.state.original.players[0].skills[0].progress[0],9);
+console.log('Frontend checks passed: complete pagination, escaped names, authentic skill labels, change review, and isolated training edits.');
+
+a.state.save.manager={name:'<Łukasz>',surname:'Żółć',country:'poland',level:19,experience:2733,reputation:168,abilities:{individual:1,yell:1}};
+a.state.original=structuredClone(a.state.save);
+assert.equal(a.managerDiff(),null);
+assert.ok(a.manager().includes('&lt;Łukasz&gt;'));
+a.state.save.manager.reputation=2000;
+a.state.save.manager.abilities.yell=3;
+assert.equal(a.edits().manager.fields.rep,2000);
+assert.equal(a.edits().manager.abilities.yell,3);
+assert.equal(a.managerReviewRows().length,2);
+assert.equal(a.managerReviewRows()[1].label,'Hairdryer Treatment');
+a.state.managerTab='abilities';assert.ok(a.manager().includes('3 / 3'));
+a.state.save.manager.level=null;assert.ok(a.manager().includes('Coaching abilities unavailable'));
+const data=require('../src/manager-data.json');
+assert.equal(data.abilities.length,22);
+assert.ok(data.abilities.every(x=>x.max>=1&&x.max<=6));
+assert.ok(data.countries.includes('poland'));
+console.log('Manager checks passed: isolated diffs, review labels, escaped identity, native ranks and unavailable campaign state.');
+
+a.state.save.manager=structuredClone(a.state.original.manager);
+a.state.save.league={country:'poland',human_team:200,clubs:[{id:200,name:'Human club',level:'amateur',players:[{id:0,name:a.state.save.players[0].name}]},{id:300,name:'Other club',level:'premier',players:[{id:301,name:'Old surname'}]}]};
+a.state.original.league=structuredClone(a.state.save.league);
+assert.equal(a.leagueDiff().length,0);
+a.state.save.league.clubs[1].name='Real Club';a.state.save.league.clubs[1].players[0].name='Kowalski';
+assert.equal(a.edits().league[0].id,300);assert.equal(a.edits().league[0].players[301],'Kowalski');assert.equal(a.leagueReviewRows().length,2);
+a.state.save.league.clubs[0].players[0].name='Human name handled by player editor';assert.equal(a.leagueDiff().length,1);
+console.log('League frontend checks passed: staged domestic club/player names, review rows and independent human squad edits.');
+
+a.state.save={resources:{money:1,glory:2,fans:3},players:[0,4,8,12,13,14].map((classId,i)=>({id:i,name:'Player '+i,class:classId,level:10+i,attributes:[44+3*i,1,1,1],skills:i===4?[{id:'skill_cannon_kick',level:2}]:[],secondary_classes:i===5?['lf','rf']:[],energy:75,experience:123}))};a.state.original=structuredClone(a.state.save);a.state.filter='def';a.state.search='Player 0';
+assert.equal(a.applySquadAllocations(),6);assert.equal(a.edits().players.length,6);
+for(let i=0;i<5;i++){const p=a.state.save.players[i],before=a.state.original.players[i],expected=sandbox.FTAGRules.allocate(sandbox.FTAGRules.budget(p.level),sandbox.FTAGRules.presets(p).find(r=>r.id==='adaptive').w);assert.deepEqual(Array.from(p.attributes),Array.from(expected));assert.equal(JSON.stringify({...p,attributes:before.attributes}),JSON.stringify(before),'bulk changes attributes only');}
+assert.equal(a.applySquadAllocations(),0,'repeating an applied recommendation creates no extra edits');
+a.state.save.players[0].attributes=[1,1,1,44];a.state.save.players[5].level=0;const beforeInvalid=JSON.stringify(a.state.save.players);assert.throws(()=>a.applySquadAllocations());assert.equal(JSON.stringify(a.state.save.players),beforeInvalid,'invalid player prevents partial squad changes');
+console.log('Squad bulk checks passed: all players despite filters, native recommendations, attributes-only changes, idempotence and atomic validation.');

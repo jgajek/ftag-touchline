@@ -1,0 +1,5 @@
+{
+  "source": "test-output\\formation-attack-v1-barcelona_paris_away-scout.json",
+  "source_sha256": "0a284f4ddbf1cfd0c2f7ec16262deb8618742984a6cf51ea7549f267c10f51f8",
+  "purpose": "Static away-orientation crossing geometry fixture, extracted from typed State output. Serialized private execution caches are not a full-match golden."
+}

@@ -1,0 +1,2 @@
+// Native skillLearnCost constants; source: src-tauri/data/skill-plan.json
+const RoleTrainingData=[{"min": 12.0, "max": 17.0, "upgrade": 18.0, "g0": 0.0, "g1": -1.0, "g2": -3.0, "g3": -5.0, "g4": -8.0, "g5": -12.0}, {"min": 18.0, "max": 24.0, "upgrade": 20.0, "g0": 0.0, "g1": -1.0, "g2": -3.0, "g3": -5.0, "g4": -8.0, "g5": -12.0}, {"min": 25.0, "max": 33.0, "upgrade": 22.0, "g0": 0.0, "g1": -1.0, "g2": -3.0, "g3": -5.0, "g4": -8.0, "g5": -12.0}];

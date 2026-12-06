@@ -1,0 +1,21 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright');
+(async()=>{const browser=await chromium.connectOverCDP(process.env.FTAG_CDP_WS);try{
+ const page=browser.contexts()[0].pages()[0],errors=[];page.on('pageerror',e=>errors.push(e.message));
+ assert.equal(await page.evaluate(()=>invoke('app_version')),'0.23.3');
+ const input=JSON.parse(fs.readFileSync('test-output/timewasting-native-input.json','utf8'));
+ const forecast=await page.evaluate(i=>invoke('forecast_play',i),input);
+ const delay=forecast.stages.find(s=>s.kind==='timewasting');assert(delay,'last off-ball movement triggers timewasting');assert.equal(delay.actor,1);
+ assert.equal(forecast.contact_context.players['1'].card,1);assert.equal(forecast.contact_context.restarts[1].phase.kind,'penalty');
+ const remains=structuredClone(input);remains.context.restarts[0].turns_remaining=2;
+ const safe=await page.evaluate(i=>invoke('forecast_play',i),remains);assert(!safe.stages.some(s=>s.kind==='timewasting'));assert.equal(safe.contact_context.players['1'].card,0);
+ const ends=structuredClone(input);ends.context.game.duration=44;
+ const period=await page.evaluate(i=>invoke('forecast_play',i),ends);assert(!period.stages.some(s=>s.kind==='timewasting'));assert.equal(period.contact_context.players['1'].card,0);
+ const result=await page.evaluate(i=>invoke('evaluate_turn',{...i,nativeAiSnapshot:null,executionSnapshot:null,options:{beam_width:8,max_actions:1,replay_budget:500,results:3,priority:'balanced'}}),input);
+ fs.writeFileSync('test-output/timewasting-native-search.json',JSON.stringify(result,null,2));assert(result.lines.length,'search returns advice');
+ assert(!result.lines[0].steps.some(s=>(s.events||[]).some(e=>e.includes('Yellow card for timewasting'))),'best recommendation avoids the deterministic penalty');
+ const ui=await page.evaluate(detail=>{const step={events:[detail]},line={steps:[step]};return {consequences:calculatorSearchConsequences(step),summary:calculatorSearchConsequenceSummary(line),generic:calculatorSearchEvents(step)};},delay.detail);
+ assert.equal(ui.consequences[0].kind,'yellow');assert(ui.summary.includes('Banasik'));assert(ui.summary.includes('penalty'));assert.equal(ui.generic,'');
+ assert.deepEqual(errors,[]);
+ const report={passed:true,version:'0.23.3',native_backend:true,source_override:false,live_game_accessed:false,scenarios:4,off_ball_card:delay.detail,warning:ui,preferred_steps:result.lines[0].steps.map(s=>({actor:s.actor,action:s.action,outcome:s.outcome})),replays:result.replays,errors};
+ fs.writeFileSync('test-output/timewasting-native-result.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

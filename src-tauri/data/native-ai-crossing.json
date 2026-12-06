@@ -1,0 +1,22 @@
+{
+  "source_sha256": "34cdb0987f3b6d371cc30f47e80820768a9aa0c23b30959572577c843e0916e7",
+  "action": {
+    "title": "action_crossing",
+    "type": "pass",
+    "p0": "pass",
+    "aim": [
+      30.0,
+      40.0,
+      5.0,
+      15.0
+    ],
+    "corner_aim": 25.0
+  },
+  "header": {
+    "title": "head_crossing_kick",
+    "p0": "head",
+    "p1": "cont",
+    "bounce_diff": 20.0,
+    "gk": 1.0
+  }
+}

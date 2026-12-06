@@ -1,0 +1,12 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const {clubForecastBudget,clubPreferredSaleOffer}=new Function(fs.readFileSync('src/club-advisor-ui.js','utf8')+';return {clubForecastBudget,clubPreferredSaleOffer};')();
+const forecast={cash:100,glory:5,steps:[{player_id:1,name:'Surplus',offers:[{cash:1000,cash_now:500,cash_later:500,glory:10,buyer:'Club'}]},{player_id:2,name:'Target',quote:{cash:550,total_glory:12}}]};
+let b=clubForecastBudget(forecast,{0:'0',1:'buy'});assert.deepEqual(b,{cash:50,glory:3,later:500,errors:[]});
+b=clubForecastBudget(forecast,{1:'buy'});assert.equal(b.cash,-450);assert.equal(b.errors.length,1);
+b=clubForecastBudget({...forecast,steps:[...forecast.steps].reverse()},{0:'buy',1:'0'});assert.equal(b.cash,50);assert.equal(b.errors.length,1,'selling later cannot fund an earlier purchase');
+b=clubForecastBudget(forecast,{0:'0',1:'buy'},{cash:75,glory:0});assert.equal(b.cash,-25);assert.equal(b.errors.length,1,'reserved funds stay protected');
+b=clubForecastBudget({...forecast,steps:[forecast.steps[0],forecast.steps[0]]},{0:'0',1:'0'});assert.equal(b.cash,600);assert.equal(b.errors.length,1,'never sell the same player twice');
+const plan={contracts:[{due:true,funded:false,chosen:{cost:{cash:700,glory:0}}}],gloryValue:100};
+assert.equal(clubPreferredSaleOffer([{cash:2000,cash_now:500,glory:0,buyer:'Deferred'},{cash:800,cash_now:800,glory:0,buyer:'Immediate'}],plan),1,'renewals favor spendable cash');
+assert.equal(clubPreferredSaleOffer([{cash:2000,cash_now:2000,glory:0,buyer:null},{cash:800,cash_now:800,glory:0,buyer:'Actual buyer'}],plan),1);
+console.log(JSON.stringify({passed:true,budget_scenarios:5,offer_priority_cases:2}));

@@ -1,0 +1,26 @@
+{
+  "origin": "Generated virtual fixture; not an observed native UI capture",
+  "source_save_sha256": "d68f36dd1f08a38439cfb1adc27d569e638e65ef78db04fc7dd535f16de2faed",
+  "teams": [
+    5203,
+    6204
+  ],
+  "active_profile_owner": 1525,
+  "preparation": {
+    "opponent_preparation_seeds": {
+      "action_seed": 11475,
+      "global_seed": 771,
+      "tour": 21
+    },
+    "manager_decisions": true,
+    "kickoff_motivation": null
+  },
+  "halftime": {
+    "max_decisions": 33
+  },
+  "fixture_sha256": {
+    "managed-virtual-league-kickoff.json": "ff92c75f6570e2b61dfa9a85cf346b2a4b8a8b4ceaf50908d6f879a9e3bc008d",
+    "managed-virtual-league-halftime.json": "bf60b382bf24cc82ce2fab2aef1a808d62db34e5064ed0f3c9408975f169b3fe"
+  },
+  "final_verification": "test-output/managed-fixture-verification.json"
+}

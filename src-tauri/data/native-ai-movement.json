@@ -1,0 +1,43 @@
+{
+  "source_sha256": "34cdb0987f3b6d371cc30f47e80820768a9aa0c23b30959572577c843e0916e7",
+  "actions": {
+    "action_move": {
+      "range": 1.0,
+      "checks_path": false,
+      "carries_ball": false
+    },
+    "action_move_ball": {
+      "range": 1.0,
+      "checks_path": true,
+      "carries_ball": true
+    }
+  },
+  "class_move": {
+    "mf0": {
+      "move": 2.0,
+      "mvball": 1.0
+    },
+    "mf": {
+      "move": 2.0,
+      "mvball": 2.0
+    },
+    "fw": {
+      "move": 2.0,
+      "mvball": 1.0
+    }
+  },
+  "flank_capture": {
+    "title": "flank_capture",
+    "p0": "cont",
+    "p1": "atak",
+    "range": 1.0,
+    "gk": 0.0,
+    "hard": 1.0,
+    "df": 0.30000001192092896
+  },
+  "trick": {
+    "title": "action_trick_move",
+    "type": "move",
+    "range": 3.0
+  }
+}

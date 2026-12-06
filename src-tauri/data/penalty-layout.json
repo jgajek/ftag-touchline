@@ -1,0 +1,38 @@
+[
+  {
+    "cell": 3,
+    "x": 0,
+    "y": 0,
+    "label": "Upper left"
+  },
+  {
+    "cell": 4,
+    "x": 172,
+    "y": 0,
+    "label": "Upper center"
+  },
+  {
+    "cell": 5,
+    "x": 344,
+    "y": 0,
+    "label": "Upper right"
+  },
+  {
+    "cell": 0,
+    "x": 0,
+    "y": 90,
+    "label": "Lower left"
+  },
+  {
+    "cell": 1,
+    "x": 172,
+    "y": 90,
+    "label": "Lower center"
+  },
+  {
+    "cell": 2,
+    "x": 344,
+    "y": 90,
+    "label": "Lower right"
+  }
+]

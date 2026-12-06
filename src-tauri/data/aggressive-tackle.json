@@ -1,0 +1,17 @@
+{
+  "action": {
+    "title": "action_hard_tackle",
+    "type": "capture",
+    "p0": "atak",
+    "p1": "cont",
+    "range": 1.0,
+    "v0": 20.0,
+    "hard": 1.0
+  },
+  "action_energy": {
+    "title": "action_hard_tackle",
+    "d0": 10.0,
+    "d1": 8.0,
+    "d2": 0.0
+  }
+}

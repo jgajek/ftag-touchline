@@ -1,0 +1,19 @@
+{
+  "card_yellow": -1.5,
+  "card_red": -3.0,
+  "scouting_after_match": 0.009999999776482582,
+  "play_bonus": [
+    {
+      "action_duration": 2.0,
+      "bonus": 5.0
+    },
+    {
+      "action_duration": 1.5,
+      "bonus": 6.0
+    },
+    {
+      "action_duration": 1.0,
+      "bonus": 9.0
+    }
+  ]
+}

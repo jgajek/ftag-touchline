@@ -1,0 +1,50 @@
+{
+  "template": {
+    "kind": "table",
+    "value": [
+      [
+        "attack_goal",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "attack_miss",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "attack_taken",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "defense_goal",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "defense_miss",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "defense_taken",
+        {
+          "kind": "null"
+        }
+      ],
+      [
+        "defense_jump",
+        {
+          "kind": "null"
+        }
+      ]
+    ]
+  },
+  "source_sha256": "8533064891657380485480186ce6961daa342b7ba17a93fd3c9ccfab14c79015"
+}

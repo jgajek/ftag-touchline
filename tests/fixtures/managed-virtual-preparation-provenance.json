@@ -1,0 +1,25 @@
+{
+  "origin": "Fresh virtual source-fact Legia-Lech kickoff with immutable pre-talk template; not an observed native capture",
+  "source": "test-output/native-parity-preparation-run7-campaign-backup/dlc3_single_1",
+  "source_sha256": "d68f36dd1f08a38439cfb1adc27d569e638e65ef78db04fc7dd535f16de2faed",
+  "teams": [
+    5203,
+    6204
+  ],
+  "action_seed": 11475,
+  "global_seed": 771,
+  "tour": 21,
+  "active_profile_owner_team": 1525,
+  "active_abilities": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "active_fame": [
+    26
+  ],
+  "fixture_sha256": "4268142b4103ed145afbd4d684942968ff2df8efb1b58be18f3295b4d68d632c",
+  "verification": "test-output/managed-preparation-verification.json",
+  "native_ui_parity": false
+}

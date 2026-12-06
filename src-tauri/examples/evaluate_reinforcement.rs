@@ -1,0 +1,72 @@
+//! Bounded tactical proposals and optional complete-game comparisons.
+use ftag_editor::{simulation::{State,Rules,Objectives},simulation_adversarial::Strategy,simulation_search,
+    formation_reinforcement,follow_simulation,match_policy::Policy,match_checkpoint,simulation_save as save,
+    simulation_context::MatchContext,editor::Session};
+use serde::{Deserialize,Serialize};
+use std::{io::{self,Read},path::PathBuf};
+#[derive(Deserialize)]
+struct Source {path:PathBuf,teams:[u32;2],seeds:save::OpponentPreparationSeeds,context:MatchContext,human_home:bool}
+#[derive(Deserialize)]
+struct Input {#[serde(default)] state:Option<State>,#[serde(default)] source:Option<Source>,strategy:Strategy,
+    requested:Objectives,#[serde(default)] replay:bool,#[serde(default)] expected_final_digest:Option<String>}
+#[derive(Serialize)]
+struct Trial {index:usize,result:Option<follow_simulation::Evaluation>,error:Option<String>,final_digest:Option<String>}
+#[derive(Serialize)]
+struct Output {state:State,review:formation_reinforcement::Report,scout_ms:f64,
+    baseline:Option<follow_simulation::Evaluation>,baseline_final_digest:Option<String>,trials:Vec<Trial>,source_unchanged:bool}
+fn run(state:&State,strategy:&Strategy,requested:Objectives)->Result<follow_simulation::Evaluation,String> {
+    let deployed=simulation_search::deploy(state,strategy)?;
+    let mut rules=Rules::default();strategy.configure_rules(&mut rules);
+    let plan=Policy{label:strategy.label.clone(),policy:strategy.policy.clone(),objectives:strategy.objectives,management:strategy.management};
+    let result=follow_simulation::run(&deployed,&rules,&plan,requested,true)?;
+    if result.game.complete && result.game.failure.is_none() {
+        let resumed=follow_simulation::prepare_to_review(&deployed,&rules,&plan,requested)?.review(requested)?.evaluation;
+        if match_checkpoint::state_digest(&result.game.state)?!=match_checkpoint::state_digest(&resumed.game.state)?
+            || serde_json::to_vec(&(&result.game.events,&result.game.metrics,result.utility)).map_err(|e|e.to_string())?
+                !=serde_json::to_vec(&(&resumed.game.events,&resumed.game.metrics,resumed.utility)).map_err(|e|e.to_string())? {
+            return Err("VALIDATION: Reinforcement retained-prefix replay differs".into());
+        }
+    }
+    Ok(result)
+}
+fn main()->Result<(),String> {
+    let mut raw=String::new();io::stdin().read_to_string(&mut raw).map_err(|e|e.to_string())?;
+    let input:Input=serde_json::from_str(raw.trim_start_matches('\u{feff}')).map_err(|e|e.to_string())?;
+    let state=match (input.state,input.source) {
+        (Some(state),None)=>state,
+        (None,Some(source))=>{
+            let bytes=std::fs::read(&source.path).map_err(|e|e.to_string())?;
+            let session=Session::open(source.path.clone())?;let original=session.save.bytes.clone();
+            let state=save::prepare_managed_opponent_oriented_seeded_match(&session,source.teams,source.seeds,
+                save::Preparation::Saved,&source.context,None,source.human_home)?;
+            if session.save.bytes!=original || std::fs::read(&source.path).map_err(|e|e.to_string())?!=bytes {
+                return Err("VALIDATION: Reinforcement setup modified save input".into());
+            }
+            state
+        },_=>return Err("Supply exactly one kickoff state or save-backed source".into()),
+    };
+    let digest=match_checkpoint::state_digest(&state)?;
+    let started=std::time::Instant::now();let review=formation_reinforcement::propose(&state,&input.strategy,2)?;
+    let scout_ms=started.elapsed().as_secs_f64()*1000.;
+    let(mut baseline,mut baseline_final_digest,mut trials)=(None,None,vec![]);
+    if input.replay && !review.proposals.is_empty() {
+        let result=run(&state,&input.strategy,input.requested)?;
+        let hash=match_checkpoint::state_digest(&result.game.state)?;
+        if input.expected_final_digest.as_ref().is_some_and(|expected|*expected!=hash) {
+            return Err("VALIDATION: Recorded reinforcement control private state changed".into());
+        }
+        baseline_final_digest=Some(hash);baseline=Some(result);
+        for (index,p) in review.proposals.iter().enumerate() {
+            match run(&state,&p.strategy,input.requested) {
+                Ok(result)=>{let hash=match_checkpoint::state_digest(&result.game.state)?;
+                    trials.push(Trial{index,result:Some(result),error:None,final_digest:Some(hash)});},
+                Err(error) if error.starts_with("VALIDATION:")=>return Err(error),
+                Err(error)=>trials.push(Trial{index,result:None,error:Some(error),final_digest:None}),
+            }
+        }
+    }
+    let source_unchanged=digest==match_checkpoint::state_digest(&state)?;
+    if !source_unchanged {return Err("VALIDATION: Reinforcement changed its source state".into());}
+    println!("{}",serde_json::to_string(&Output{state,review,scout_ms,baseline,baseline_final_digest,trials,source_unchanged}).map_err(|e|e.to_string())?);
+    Ok(())
+}

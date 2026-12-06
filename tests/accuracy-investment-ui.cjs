@@ -1,0 +1,41 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
+const {chromium}=require('playwright');
+const save=JSON.parse(fs.readFileSync('test-output/role-advisor-v1-save.json','utf8'));
+global.FTAGRules=require('../src/rules.js');
+const player=save.players[0];player.class=player.class2=FTAGRules.classCodes.indexOf('FW');player.class_star=2;player.level=40;player.attributes=[70,1,6,60];
+let strong=false;
+function pool(){return {path:save.path,profile_team:999,division:'Test league',rng_settings:{low_random:strong?1:0},clubs:[],warnings:[],opponents:[{id:500,name:'Test rival',scope:'league',players:[{id:501,name:'Keeper',class:0,class2:0,class_star:2,attributes:[1,1,strong?100:10,1],giftedness:3,precision_goalkeeper_potential:strong?100:10,skills:[],energy:100,health:{injured:false}}]}]};}
+(async()=>{const browser=await chromium.launch({channel:'msedge',headless:true});try{
+ const page=await browser.newPage({viewport:{width:1366,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.exposeFunction('backendCall',name=>name==='roster_flexibility_opponents'?pool():name==='app_version'?'accuracy-test':[]);
+ await page.addInitScript(()=>window.__TAURI__={core:{invoke:n=>window.backendCall(n)}});
+ await page.goto(pathToFileURL(path.resolve('src/index.html')).href);
+ await page.evaluate(f=>{state.save=structuredClone(f);state.original=structuredClone(f);state.page='development';render();},save);
+ await page.waitForFunction(()=>roleOpponentPool?.data);
+ await page.locator('#role-player-profile').selectOption('cannon');
+ const before=await page.evaluate(()=>JSON.stringify(state.save));
+ const cheap=await page.evaluate(()=>RoleProfiles.allocationAdvice(state.save.players[0],roleAdvisorProfile(state.save.players[0])));
+ assert.equal(cheap.status,'backup');assert(cheap.allocation[0]>1);
+ assert.match(await page.locator('#role-development-panel').innerText(),/cheap backup shot/);
+ for(const width of [1366,1050]){await page.setViewportSize({width,height:900});await page.locator('#role-stage-allocation').scrollIntoViewIfNeeded();assert(await page.locator('#main').evaluate(e=>e.scrollWidth<=e.clientWidth+2));await page.screenshot({path:`test-output/accuracy-ui-cheap-${width}.png`});}
+ assert.equal(await page.evaluate(()=>JSON.stringify(state.save)),before,'assessment and profile selection do not stage attributes');
+ await page.locator('#role-stage-allocation').click();assert.deepEqual(await page.evaluate(()=>state.save.players[0].attributes),cheap.allocation);
+ strong=true;await page.evaluate(()=>loadRoleOpponents());
+ const expensive=await page.evaluate(()=>RoleProfiles.allocationAdvice(state.save.players[0],roleAdvisorProfile(state.save.players[0])));
+ assert.equal(expensive.allocation[0],1);assert(['too-expensive','unreachable'].includes(expensive.status));
+ assert.match(await page.locator('#role-development-panel').innerText(),/Keep Accuracy at 1/);
+ assert.deepEqual(await page.evaluate(()=>state.save.players[0].attributes),cheap.allocation,'opponent refresh does not change staged attributes');
+ await page.locator('#role-stage-allocation').click();assert.equal(await page.evaluate(()=>state.save.players[0].attributes[0]),1);
+ await page.screenshot({path:'test-output/accuracy-ui-expensive-1050.png'});
+ await page.evaluate(()=>{const p=state.save.players[0];p.class=p.class2=FTAGRules.classCodes.indexOf('LF');render();});
+ await page.locator('#role-player-profile').selectOption('flank-carrier');
+ const carrier=await page.evaluate(()=>RoleProfiles.allocationAdvice(state.save.players[0],roleAdvisorProfile(state.save.players[0])));
+ assert.equal(carrier.allocation[1],1);assert.match(await page.locator('#role-development-panel').innerText(),/Passing stays at 1/);
+ await page.evaluate(()=>{const data=structuredClone(roleOpponentPool.data);data.rng_settings.low_random=0;data.opponents[0].players[0].precision_goalkeeper_potential=10;data.opponents[0].players.push({id:502,class:4,class2:4,class_star:2,giftedness:3,ordinary_interception_potential:10});RoleProfiles.setOpponentContext(data,state.save.players);render();});
+ const delivery=await page.evaluate(()=>RoleProfiles.allocationAdvice(state.save.players[0],roleAdvisorProfile(state.save.players[0])));
+ assert.equal(delivery.passing.status,'backup');assert(delivery.allocation[1]>1);
+ assert.match(await page.locator('#role-development-panel').innerText(),/Passing \d+ adds a low-cost backup option/);
+ await page.locator('#role-stage-allocation').click();assert.deepEqual(await page.evaluate(()=>state.save.players[0].attributes),delivery.allocation);
+ await page.screenshot({path:'test-output/accuracy-passing-ui-1050.png'});
+ assert.deepEqual(errors,[]);console.log('PASS: cheap backup offered, expensive backup rejected after pool refresh, explicit staging only, and 1366/1050 layout.');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

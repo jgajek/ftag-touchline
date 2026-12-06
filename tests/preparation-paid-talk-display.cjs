@@ -1,0 +1,14 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const source=fs.readFileSync('src/calculator-preparation.js','utf8');
+const start=source.indexOf('function calculatorPreparationTalk(');
+const end=source.indexOf('\nfunction ',start+1);
+assert(start>=0&&end>start);
+const context={calculatorPreparationNumber:String};vm.createContext(context);
+vm.runInContext(source.slice(start,end),context);
+const show=context.calculatorPreparationTalk;
+assert.equal(show({kind:'yell',cost:5,currency:'fame'}),'Yell · 5 fame');
+assert.equal(show({kind:'important',cost:0,currency:'fame',already_paid:true}),'Important · already paid');
+assert.equal(show({kind:'inspire',cost:0,currency:'national_reputation',already_paid:true}),'Inspire · already paid');
+assert.equal(show({kind:null,cost:0},'important'),'Continue Important');
+assert.equal(show({kind:null,cost:0}),'No talk');
+console.log('5 paid-talk display contracts passed');

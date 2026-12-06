@@ -1,0 +1,56 @@
+{
+  "pass": {
+    "title": "action_pass",
+    "type": "pass",
+    "p0": "pass",
+    "p1": "atak",
+    "range": 3.0,
+    "min_range": 1.0,
+    "df0": 1.0,
+    "df1": 0.5,
+    "gk": 1.0
+  },
+  "head_pass": {
+    "title": "head_pass",
+    "p0": "head",
+    "p1": "atak",
+    "range": 2.0,
+    "min_range": 1.0
+  },
+  "class_intercept": {
+    "dm": {
+      "kick": 0.0,
+      "pass": 2.0,
+      "df0": 2.0,
+      "df1": 2.0
+    },
+    "sw": {
+      "kick": 1.0,
+      "pass": 0.0
+    },
+    "df": {
+      "kick": 1.0,
+      "pass": 1.0
+    },
+    "df0": {
+      "kick": 1.0,
+      "pass": 0.0
+    }
+  },
+  "energy": {
+    "r0": 2.0,
+    "r1": 2.0,
+    "r2": 5.0
+  },
+  "kick_energy": 6.0,
+  "scores": {
+    "intercept": 0.5,
+    "kick": 1.0
+  },
+  "am_factor": 0.4000000059604645,
+  "head": {
+    "base": 25.0,
+    "level": 4.0,
+    "level_genius": 0.0
+  }
+}

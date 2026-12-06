@@ -1,0 +1,139 @@
+{
+  "source": "Installed def/formation.setup_placement and def/field.defense_preset",
+  "source_sha256": {
+    "script_def_field.table": "fa04209d49808946220f1bfbf83619a53b7f261055aa7773b66a388bc4d84fd9",
+    "script_campaign_def_managerMain.table.json": "4e48bdc656a8e7dae1a6755bae109c8ac920229fed86152875e24c00fa1073ef",
+    "script_def_formation.script": "08c6eea2f725c5115932582ed1d469a715fea300d07d9a84f6bc5dae013c837f",
+    "formation-preparation-imports.json": "8d2b0b68519271a01772948ec699c16730051d6446c8b86342ce3932559efd87"
+  },
+  "defense_preset": [
+    [
+      200.0,
+      200.0,
+      200.0,
+      200.0,
+      200.0
+    ],
+    [
+      0.0,
+      20.0,
+      40.0,
+      80.0,
+      120.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      100.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "top_extra": [
+    0,
+    1,
+    1,
+    2,
+    3,
+    3
+  ],
+  "reserve_capacity": 7,
+  "maximum_roster": 32,
+  "collision_positions": [
+    [
+      [
+        3.0,
+        0.0
+      ]
+    ],
+    [
+      [
+        3.0,
+        2.0
+      ],
+      [
+        2.0,
+        2.0
+      ],
+      [
+        4.0,
+        2.0
+      ],
+      [
+        1.0,
+        2.0
+      ],
+      [
+        5.0,
+        2.0
+      ],
+      [
+        0.0,
+        2.0
+      ],
+      [
+        6.0,
+        2.0
+      ]
+    ],
+    [
+      [
+        3.0,
+        4.0
+      ],
+      [
+        2.0,
+        5.0
+      ],
+      [
+        4.0,
+        5.0
+      ],
+      [
+        1.0,
+        5.0
+      ],
+      [
+        5.0,
+        5.0
+      ],
+      [
+        0.0,
+        5.0
+      ],
+      [
+        6.0,
+        5.0
+      ]
+    ],
+    [
+      [
+        3.0,
+        8.0
+      ],
+      [
+        2.0,
+        8.0
+      ],
+      [
+        4.0,
+        8.0
+      ],
+      [
+        1.0,
+        8.0
+      ],
+      [
+        5.0,
+        8.0
+      ]
+    ]
+  ]
+}

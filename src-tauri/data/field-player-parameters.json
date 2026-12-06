@@ -1,0 +1,223 @@
+{
+  "attributes": [
+    "prec",
+    "pass",
+    "atak",
+    "cont"
+  ],
+  "skills": [
+    [
+      "skill_avoid_trick",
+      "atr"
+    ],
+    [
+      "skill_roll_up",
+      "rlu"
+    ],
+    [
+      "skill_pass_forward",
+      "pfw"
+    ],
+    [
+      "skill_change_flank",
+      "cfk"
+    ],
+    [
+      "skill_far_pass",
+      "fps"
+    ],
+    [
+      "skill_kick_forward",
+      "kfw"
+    ],
+    [
+      "skill_flank_run",
+      "fkr"
+    ],
+    [
+      "skill_body_defense",
+      "bdf"
+    ],
+    [
+      "skill_cannon_kick",
+      "cnk"
+    ],
+    [
+      "skill_corner_maple",
+      "crm"
+    ],
+    [
+      "skill_wall_pass",
+      "wps"
+    ],
+    [
+      "skill_hard_pressing",
+      "hpr"
+    ]
+  ],
+  "talents": [
+    [
+      "skill_accuracy",
+      "accuracy"
+    ],
+    [
+      "skill_assistant",
+      "assistant"
+    ],
+    [
+      "skill_head_play",
+      "head_play"
+    ],
+    [
+      "skill_technique",
+      "technique"
+    ],
+    [
+      "skill_speed",
+      "speed"
+    ],
+    [
+      "skill_agressive",
+      "agressive"
+    ],
+    [
+      "skill_leader",
+      "leader"
+    ],
+    [
+      "skill_creative",
+      "creative"
+    ],
+    [
+      "skill_intercept",
+      "intercept"
+    ],
+    [
+      "skill_flank_player",
+      "flank_player"
+    ],
+    [
+      "skill_free_kicks",
+      "free_kicks"
+    ],
+    [
+      "skill_reaction",
+      "reaction"
+    ],
+    [
+      "skill_endurance",
+      "endurance"
+    ],
+    [
+      "skill_out_gk",
+      "out_gk"
+    ],
+    [
+      "skill_star_gk",
+      "star_gk"
+    ],
+    [
+      "skill_strong_gk",
+      "strong_gk"
+    ],
+    [
+      "skill_throw_in",
+      "throw_in"
+    ]
+  ],
+  "classes": [
+    [
+      "gk",
+      null
+    ],
+    [
+      "df",
+      null
+    ],
+    [
+      "mf",
+      null
+    ],
+    [
+      "fw",
+      null
+    ],
+    [
+      "cd",
+      "df"
+    ],
+    [
+      "rd",
+      "df"
+    ],
+    [
+      "ld",
+      "df"
+    ],
+    [
+      "sw",
+      "df"
+    ],
+    [
+      "cm",
+      "mf"
+    ],
+    [
+      "rm",
+      "mf"
+    ],
+    [
+      "lm",
+      "mf"
+    ],
+    [
+      "dm",
+      "mf"
+    ],
+    [
+      "am",
+      "mf"
+    ],
+    [
+      "cf",
+      "fw"
+    ],
+    [
+      "rf",
+      "fw"
+    ],
+    [
+      "lf",
+      "fw"
+    ]
+  ],
+  "genius_start": 5.0,
+  "max_special": 21.0,
+  "relax_energy": [
+    2.0,
+    4.0,
+    6.0
+  ],
+  "relax_potential": 1.0,
+  "relax_potential_hard": 2.0,
+  "important_duration": [
+    1.0,
+    2.0,
+    3.0
+  ],
+  "dm_intercept": 1.0,
+  "cf_head_play": 1.0,
+  "class_exp_length": 13,
+  "weather_energy": {
+    "rain": 0,
+    "snow": 0,
+    "hot": 3.0
+  },
+  "weather_violation": {
+    "rain": 15.0,
+    "snow": 0,
+    "hot": 0
+  },
+  "weak_param": 50.0,
+  "weak_skill": 50.0
+}
