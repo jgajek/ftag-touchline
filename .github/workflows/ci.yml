@@ -22,6 +22,7 @@ jobs:
       - name: Rust library tests
         run: cargo test --locked --manifest-path src-tauri/Cargo.toml --lib
       - name: Advisor and allocation tests
+        timeout-minutes: 5
         shell: pwsh
         run: |
           foreach ($test in @('allocation', 'allocation-profiles', 'club-advisor-engine', 'facility-advisor')) {

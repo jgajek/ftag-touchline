@@ -36,3 +36,18 @@ and generated build output are excluded. `tests/fixtures/` contains the curated
 regression inputs needed by the automated tests. Additional browser and live
 game suites may require local captures, Playwright or an installed game; they
 are run separately from the portable CI checks.
+
+Advisor suites report elapsed times without failing correctness checks on
+variable-speed hosted runners. CI bounds the advisor step to five minutes to
+catch hangs. To enforce the original two-second performance budgets on a
+controlled machine, run:
+
+```powershell
+$env:FTAG_PERF_MAX_MS = '2000'
+try {
+    node tests/club-advisor-engine.cjs
+    if ($LASTEXITCODE -ne 0) { throw 'Club advisor checks failed' }
+    node tests/facility-advisor.cjs
+    if ($LASTEXITCODE -ne 0) { throw 'Facility advisor checks failed' }
+} finally { Remove-Item Env:FTAG_PERF_MAX_MS }
+```

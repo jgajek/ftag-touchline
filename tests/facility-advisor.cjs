@@ -34,7 +34,8 @@ data.facility_upgrades=[quote('mf',10)];assert.equal(run().next,null);
 // The real shared planner preserves the two-currency accounting used by facilities.
 const shared=ClubAdvisor.analyse(fixture.inputs,fixture.snapshot.players,{});
 p=FacilityAdvisor.analyse(fixture.inputs,fixture.snapshot,shared);assert.deepEqual(p.budget,shared.budget);
-reset();let start=performance.now();for(let i=0;i<1000;i++)run();const ms=performance.now()-start;assert(ms<2000);
+reset();let start=performance.now();for(let i=0;i<1000;i++)run();const ms=performance.now()-start;
+require('./performance-budget.cjs')('1,000 facility comparisons',ms);
 console.log(JSON.stringify({passed:true,scenarios:12,readonly:true,comparisons_1000_ms:Math.round(ms)}));
 
 // Marginal XP follows the game's giftedness slowdown, not raw headcount.

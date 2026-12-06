@@ -31,7 +31,7 @@ p=run({cashReserve:0,gloryReserve:0});check(p);assert.equal(p.recruits.length,0)
 ctx.data=structuredClone(capture.inputs);ctx.data.resources={money:100000,glory:0,fans:100};
 const due=ctx.data.contracts.filter(c=>c.renewals.length);for(const c of due)c.renewals=[{years:1,label:'Add 1 year',cost:{cash:1000,glory:0}},{years:3,label:'Add 3 years',cost:{cash:99000,glory:0}}];
 p=run({project:ctx.data.investments[0]?.id,cashReserve:0,gloryReserve:0});check(p);assert(p.contracts.filter(c=>c.due).every(c=>c.funded));
-assert(ms<2000,`analysis should remain responsive: ${ms}ms`);
+require('./performance-budget.cjs')('Initial club analysis',ms);
 // A combination of lucrative offers cannot dismantle unique skill packages.
 ctx.data=structuredClone(capture.inputs);ctx.players=structuredClone(capture.snapshot.players);
 const keeper=ctx.players.find(p=>p.class===0),field=ctx.players.filter(p=>p.class!==0);
