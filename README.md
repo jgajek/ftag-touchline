@@ -23,6 +23,21 @@ RNG forecasts for your moves and the opponent's reply.
 | **Real-world import** | Import real-club and league rosters from supported online providers or local JSON/CSV, review player matches and apply selected names and images. |
 | **Simulation tools** | Run offline matches between clubs from a save and inspect goals, assists, saves, tackles, development, discipline, injuries and energy use. |
 
+## Screenshots
+
+Examples from recorded campaign data, rendered with the current app UI. Click an image to view it full size.
+
+<table>
+  <tr>
+    <td width="50%"><a href="docs/screenshots/match-advisor.png"><img src="docs/screenshots/match-advisor.png" alt="Match Advisor showing named players, a recommended defensive move and predicted alternatives"></a><br><b>Match Advisor</b> — Follow moves on the pitch and compare their predicted outcomes.</td>
+    <td width="50%"><a href="docs/screenshots/squad-planning.png"><img src="docs/screenshots/squad-planning.png" alt="Squad planning showing the recommended formation, starting XI, reserves and opponent opening forecast"></a><br><b>Squad &amp; formation planning</b> — Prepare your lineup, reserves and tactics, with a forecast of the opening AI turn.</td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="docs/screenshots/player-development.png"><img src="docs/screenshots/player-development.png" alt="Player development showing Cannon finisher skills and recommended attribute emphasis"></a><br><b>Player development</b> — Choose useful roles, skills and attribute profiles for your squad.</td>
+    <td width="50%"><a href="docs/screenshots/contracts-transfers.png"><img src="docs/screenshots/contracts-transfers.png" alt="Contracts and Transfers showing renewal and recruitment recommendations alongside the shared club budget"></a><br><b>Contracts &amp; transfers</b> — Plan renewals and recruitment while protecting squad depth and your budget.</td>
+  </tr>
+</table>
+
 ## Get started
 
 1. Download the Windows installer from **[Releases](https://github.com/jgajek/ftag-touchline/releases)**, or extract the portable ZIP.

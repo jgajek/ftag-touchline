@@ -14,4 +14,5 @@ try {
     Copy-Item -LiteralPath README.md -Destination dist\README.md -Force
     New-Item -ItemType Directory -Path dist\docs -Force | Out-Null
     Get-ChildItem -LiteralPath docs -Filter '*.md' -File | Copy-Item -Destination dist\docs -Force
+    Copy-Item -LiteralPath docs\screenshots -Destination dist\docs -Recurse -Force
 } finally { Pop-Location }
