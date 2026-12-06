@@ -1,7 +1,7 @@
 # Versioned releases
 
 Touchline uses `MAJOR.MINOR.PATCH` versions and matching Git tags (`v0.23.27`).
-Releases in the current 0.x series are published as GitHub prereleases.
+Tagged versions are published as regular GitHub releases and marked latest.
 
 1. Run `./scripts/set-version.ps1 -Version 0.23.28` for the next release.
 2. Write `releases/0.23.28.md`, describing changes, validation and known issues.

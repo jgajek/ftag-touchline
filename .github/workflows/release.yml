@@ -52,7 +52,7 @@ jobs:
             dist/Touchline-*-release-notes.md
             dist/SHA256SUMS.txt
           if-no-files-found: error
-      - name: Publish versioned prerelease
+      - name: Publish versioned release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -60,5 +60,5 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           $version = $env:RELEASE_TAG.Substring(1)
-          gh release create $env:RELEASE_TAG --verify-tag --prerelease --title "Touchline $version" --notes-file "releases/$version.md" "dist/Touchline-Setup-$version.exe" "dist/Touchline-$version-windows-x64.zip" "dist/Touchline-$version-release-notes.md" dist/SHA256SUMS.txt
+          gh release create $env:RELEASE_TAG --verify-tag --latest --title "Touchline $version" --notes-file "releases/$version.md" "dist/Touchline-Setup-$version.exe" "dist/Touchline-$version-windows-x64.zip" "dist/Touchline-$version-release-notes.md" dist/SHA256SUMS.txt
           if ($LASTEXITCODE -ne 0) { throw 'GitHub release creation failed' }
